@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liam Kapeel - Security Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0221;
+            --bg-secondary: #1a0b2e;
+            --accent: #ff006e;
+            --accent-dim: #d90060;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b794f6;
+            --glow: rgba(255, 0, 110, 0.5);
+            --retro-pink: #ff006e;
+            --retro-cyan: #00f5ff;
+            --retro-purple: #8338ec;
+            --retro-yellow: #ffbe0b;
+            --neon-blue: #3a86ff;
+        }
+
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background: linear-gradient(180deg, #0d0221 0%, #1a0b2e 50%, #16001e 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.konami-mode {
+            animation: rainbowBg 3s infinite;
+        }
+
+        @keyframes rainbowBg {
+            0% { background: linear-gradient(180deg, #0d0221 0%, #1a0b2e 100%); }
+            25% { background: linear-gradient(180deg, #1a0b2e 0%, #8338ec 100%); }
+            50% { background: linear-gradient(180deg, #ff006e 0%, #3a86ff 100%); }
+            75% { background: linear-gradient(180deg, #8338ec 0%, #00f5ff 100%); }
+            100% { background: linear-gradient(180deg, #0d0221 0%, #1a0b2e 100%); }
+        }
+
+        /* Animated background grid - 80s style */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, rgba(255, 0, 110, 0.1) 1px, transparent 1px),
+                linear-gradient(rgba(0, 245, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridScroll 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes gridScroll {
+            0% {
+                transform: translate(0, 0) rotateX(0deg);
+                background-position: 0 0;
+            }
+            100% {
+                transform: translate(40px, 40px) rotateX(1deg);
+                background-position: 40px 40px;
+            }
+        }
+
+        /* Retro sun/horizon */
+        .retro-sun {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(180deg, #ff006e, #ffbe0b);
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.3;
+            box-shadow:
+                0 0 100px 40px rgba(255, 0, 110, 0.3),
+                0 0 200px 80px rgba(255, 190, 11, 0.2);
+            animation: pulseSun 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseSun {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.3; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.4; }
+        }
+
+        .horizon-lines {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(255, 0, 110, 0.2) 20px,
+                    rgba(255, 0, 110, 0.2) 22px
+                );
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: bottom;
+        }
+
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 4px solid var(--retro-cyan);
+            border-top: 4px solid var(--retro-pink);
+            margin-bottom: 60px;
+            position: relative;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(255, 0, 110, 0.1) 25%,
+                rgba(0, 245, 255, 0.1) 75%,
+                transparent 100%);
+        }
+
+        header::before,
+        header::after {
+            content: '▓▓▓▓▓▓▓▓▓▓';
+            position: absolute;
+            color: var(--retro-purple);
+            font-size: 0.6em;
+            opacity: 0.3;
+        }
+
+        header::before {
+            top: 20px;
+            left: 20px;
+        }
+
+        header::after {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff006e, #00f5ff, #8338ec, #ffbe0b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+            animation: retroGradient 5s ease infinite, glitchText 8s infinite;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.5))
+                    drop-shadow(0 0 40px rgba(0, 245, 255, 0.3));
+        }
+
+        @keyframes retroGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glitchText {
+            0%, 90%, 100% {
+                transform: translate(0);
+            }
+            92% {
+                transform: translate(-2px, 2px);
+            }
+            94% {
+                transform: translate(2px, -2px);
+            }
+            96% {
+                transform: translate(-2px, -2px);
+            }
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-top: 10px;
+        }
+
+        .terminal-prompt {
+            display: inline-block;
+            color: var(--accent);
+            margin-right: 8px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* About Section - Terminal Style */
+        .about {
+            background: rgba(26, 11, 46, 0.8);
+            padding: 40px;
+            border-radius: 0;
+            border: 3px solid var(--retro-cyan);
+            margin-bottom: 60px;
+            box-shadow:
+                0 0 30px rgba(0, 245, 255, 0.3),
+                inset 0 0 100px rgba(255, 0, 110, 0.05);
+            position: relative;
+        }
+
+        .about::before {
+            content: '■ ■ ■';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: var(--retro-cyan);
+            font-size: 0.8em;
+            letter-spacing: 10px;
+        }
+
+        .about h2 {
+            color: var(--retro-cyan);
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.8);
+        }
+
+        .about p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        /* Experience Section */
+        .experience {
+            margin-bottom: 60px;
+        }
+
+        .experience h2 {
+            background: linear-gradient(90deg, #ff006e, #00f5ff, #8338ec);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-align: center;
+            animation: retroGradient 4s ease infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 110, 0.4));
+        }
+
+        .certs h2 {
+            background: linear-gradient(90deg, #ff006e, #00f5ff, #8338ec);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-align: center;
+            animation: retroGradient 4s ease infinite;
+            filter: drop-shadow(0 0 15px rgba(0, 245, 255, 0.4));
+        }
+
+        .job {
+            background: rgba(26, 11, 46, 0.6);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 0;
+            border: 2px solid var(--retro-pink);
+            border-left: 6px solid var(--retro-cyan);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.1), rgba(0, 245, 255, 0.1));
+            transition: width 0.3s ease;
+        }
+
+        .job:hover::before {
+            width: 100%;
+        }
+
+        .job:hover {
+            transform: translateX(10px);
+            box-shadow:
+                0 0 30px rgba(255, 0, 110, 0.4),
+                0 0 50px rgba(0, 245, 255, 0.2);
+            border-left-color: var(--retro-yellow);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title {
+            font-size: 1.5em;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .company {
+            font-size: 1.2em;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .duration {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .job-description {
+            color: var(--text-secondary);
+            margin-top: 15px;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            padding-left: 20px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .job-description li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Skills/Certifications */
+        .certs {
+            margin-bottom: 60px;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, rgba(131, 56, 236, 0.2), rgba(255, 0, 110, 0.1));
+            padding: 25px;
+            border-radius: 0;
+            border: 3px solid var(--retro-purple);
+            border-top: 3px solid var(--retro-cyan);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::before {
+            content: '◢◤';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            color: var(--retro-yellow);
+            font-size: 1.5em;
+            opacity: 0.4;
+        }
+
+        .cert-card:hover {
+            border-color: var(--retro-cyan);
+            box-shadow:
+                0 0 25px rgba(0, 245, 255, 0.5),
+                0 0 50px rgba(255, 0, 110, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .cert-card h3 {
+            color: var(--retro-pink);
+            font-size: 1.2em;
+            text-shadow: 0 0 8px rgba(255, 0, 110, 0.6);
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 4px solid var(--retro-pink);
+            border-bottom: 4px solid var(--retro-cyan);
+            margin-top: 60px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(131, 56, 236, 0.1) 50%,
+                transparent 100%);
+        }
+
+        footer p {
+            color: var(--retro-cyan);
+            font-size: 0.95em;
+            text-shadow: 0 0 5px rgba(0, 245, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .tagline {
+                font-size: 1.1em;
+            }
+
+            .job-header {
+                flex-direction: column;
+            }
+
+            .about {
+                padding: 25px;
+            }
+        }
+
+        /* Tech stack badges */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(131, 56, 236, 0.2));
+            color: var(--retro-cyan);
+            padding: 8px 16px;
+            border-radius: 0;
+            font-size: 0.85em;
+            border: 2px solid var(--retro-purple);
+            text-shadow: 0 0 5px rgba(0, 245, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.4), rgba(131, 56, 236, 0.4));
+            border-color: var(--retro-cyan);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
+        }
+
+        /* Easter egg modal */
+        .easter-egg-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-secondary);
+            border: 3px solid var(--accent);
+            padding: 40px;
+            border-radius: 15px;
+            z-index: 9999;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.5);
+            text-align: center;
+            animation: modalAppear 0.5s ease;
+        }
+
+        .easter-egg-modal.show {
+            display: block;
+        }
+
+        @keyframes modalAppear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .easter-egg-modal h2 {
+            color: var(--retro-pink);
+            text-shadow: 0 0 10px var(--retro-pink);
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .easter-egg-modal p {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .easter-egg-modal button {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .easter-egg-modal button:hover {
+            background: var(--accent-dim);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9998;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Scanlines effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            opacity: 0.3;
+        }
+
+        /* Hidden leet text */
+        .leet-secret {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 10px;
+            color: rgba(0, 255, 136, 0.2);
+            font-family: monospace;
+            user-select: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .leet-secret:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        /* Matrix-style falling characters */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .matrix-rain.active {
+            opacity: 0.15;
+        }
+
+        /* Synth wave button */
+        .synth-button {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, var(--retro-pink), var(--retro-purple));
+            color: white;
+            border: 2px solid var(--retro-cyan);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            z-index: 10000;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .synth-button:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.8);
+            transform: scale(1.05);
+        }
+
+        .synth-button.active {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 110, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 245, 255, 0.8); }
+        }
+    </style>
+</head>
+<body>
+    <div class="retro-sun"></div>
+    <div class="horizon-lines"></div>
+    <div class="cyber-bg"></div>
+    <div class="scanlines"></div>
+    <canvas class="matrix-rain" id="matrixCanvas"></canvas>
+
+    <button class="synth-button" id="synthButton" onclick="toggleSynth()">
+        ♪ SYNTH OFF
+    </button>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="easter-egg-modal" id="easterEggModal">
+        <h2>1337 H4X0R D3T3CT3D</h2>
+        <p>You found the Konami Code! Welcome to the Matrix...</p>
+        <button onclick="closeModal()">H4CK TH3 PL4N3T</button>
+    </div>
+
+    <div class="leet-secret" onclick="triggerLeetMode()" title="Click me if you speak 1337">
+        1337
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>LIAM KAPEEL</h1>
+            <p class="tagline"><span class="terminal-prompt">></span> "Full-Stack" Security Engineer</p>
+        </header>
+
+        <section class="about">
+            <h2>$ whoami</h2>
+            <p>Cybersecurity leader with 5+ years of hands-on experience in red and blue team ops, threat detection, incident response, and security leadership.</p>
+            <p>At 16, I led a SaaS startup through SOC 2 compliance in AWS. By 18, I was a Lead Security Engineer overseeing EDR, SIEM, and critical infrastructure.</p>
+            <p>Today I lead security operations at GLPMC, protecting a portfolio of businesses, running internal MDR programs, and advising executive leadership on security strategy. I've deployed tools like CrowdStrike, Rapid7, Carbon Black, and LogRhythm, and have a track record of building scalable, measurable defenses.</p>
+            <div class="tech-stack">
+                <span class="tech-badge">CrowdStrike</span>
+                <span class="tech-badge">Rapid7</span>
+                <span class="tech-badge">Carbon Black</span>
+                <span class="tech-badge">LogRhythm</span>
+                <span class="tech-badge">Qualys</span>
+                <span class="tech-badge">AWS</span>
+                <span class="tech-badge">SIEM</span>
+                <span class="tech-badge">EDR</span>
+            </div>
+        </section>
+
+        <section class="experience">
+            <h2>// Experience</h2>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Head of Security</div>
+                        <div class="company">GLPMC</div>
+                    </div>
+                    <div class="duration">May 2024 - Present</div>
+                </div>
+                <div class="job-description">
+                    Leading security operations for a portfolio of businesses, managing MDR programs, and advising executives on security strategy.
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Lead Security Engineer / Purple Teamer</div>
+                        <div class="company">GLPMC</div>
+                    </div>
+                    <div class="duration">Dec 2023 - May 2024</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Performed security assessments against client environments</li>
+                        <li>Designed & implemented governance for DeFi projects</li>
+                        <li>Assisted government entities in locating APTs</li>
+                        <li>Launched internal security programs for startups</li>
+                        <li>Provided security education to co-founders and executives</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Security Engineer</div>
+                        <div class="company">Addition Financial Credit Union</div>
+                    </div>
+                    <div class="duration">Nov 2022 - Dec 2023</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Managed CrowdStrike Falcon, Carbon Black, and Rapid7 InsightIDR</li>
+                        <li>Oversaw Qualys for vulnerability management and compliance</li>
+                        <li>Led incident response efforts and managed security team</li>
+                        <li>Conducted Red Team/Blue Team exercises</li>
+                        <li>Designed enterprise-wide phishing simulation campaigns</li>
+                        <li>Secured ATMs against physical and cyber threats</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Security Engineer / Red Teamer</div>
+                        <div class="company">Composable Finance</div>
+                    </div>
+                    <div class="duration">May 2022 - Dec 2022</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Performed cloud environment migration</li>
+                        <li>Conducted and managed red team operations</li>
+                        <li>Engineered SIEM environment</li>
+                        <li>Performed vulnerability assessments for Linux servers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Jr Security Engineer</div>
+                        <div class="company">Forest Park</div>
+                    </div>
+                    <div class="duration">Jul 2021 - May 2022</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Assisted in SOC 2 compliance (at 16 years old)</li>
+                        <li>OWASP/Penetration testing methodologies</li>
+                        <li>Vulnerability assessment and remediation</li>
+                        <li>Incident response and app security</li>
+                        <li>Managed & created group policies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Information Security Analyst</div>
+                        <div class="company">Forest Park</div>
+                    </div>
+                    <div class="duration">Jan 2021 - Jul 2021</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Secured endpoint clients</li>
+                        <li>Assisted in SOC compliance</li>
+                        <li>Incident response and vulnerability assessment</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="certs">
+            <h2>// Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <h3>CompTIA Security+</h3>
+                </div>
+                <div class="cert-card">
+                    <h3>CompTIA Network+</h3>
+                </div>
+                <div class="cert-card">
+                    <h3>AWS Cloud Practitioner</h3>
+                </div>
+                <div class="cert-card">
+                    <h3>Cyber Security Professional</h3>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Liam Kapeel. Built for breaking things and fixing them.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Web Audio API Synth
+        let audioContext;
+        let synthOscillator;
+        let gainNode;
+        let isSynthPlaying = false;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function toggleSynth() {
+            initAudio();
+            const button = document.getElementById('synthButton');
+
+            if (!isSynthPlaying) {
+                startSynth();
+                button.textContent = '♪ SYNTH ON';
+                button.classList.add('active');
+                isSynthPlaying = true;
+            } else {
+                stopSynth();
+                button.textContent = '♪ SYNTH OFF';
+                button.classList.remove('active');
+                isSynthPlaying = false;
+            }
+        }
+
+        function startSynth() {
+            // 80s-style chord progression: Am - F - C - G
+            const chordProgression = [
+                [220, 261.63, 329.63],  // Am (A3, C4, E4)
+                [174.61, 220, 261.63],  // F (F3, A3, C4)
+                [130.81, 164.81, 196],  // C (C3, E3, G3)
+                [196, 246.94, 293.66]   // G (G3, B3, D4)
+            ];
+
+            let chordIndex = 0;
+            let bassOscillators = [];
+
+            gainNode = audioContext.createGain();
+            gainNode.gain.value = 0.08;
+            gainNode.connect(audioContext.destination);
+
+            // Bass synth with filter
+            const filter = audioContext.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 800;
+            filter.Q.value = 5;
+            filter.connect(gainNode);
+
+            function playChord() {
+                if (!isSynthPlaying) return;
+
+                // Stop previous oscillators
+                bassOscillators.forEach(osc => osc.stop());
+                bassOscillators = [];
+
+                const currentChord = chordProgression[chordIndex % chordProgression.length];
+
+                // Play bass note (doubled octave lower for thickness)
+                const bass1 = audioContext.createOscillator();
+                bass1.type = 'sawtooth';
+                bass1.frequency.value = currentChord[0] / 2;
+
+                const bass2 = audioContext.createOscillator();
+                bass2.type = 'sawtooth';
+                bass2.frequency.value = currentChord[0] / 2;
+                bass2.detune.value = 5; // Slight detune for thickness
+
+                const bassGain = audioContext.createGain();
+                bassGain.gain.value = 0.4;
+
+                bass1.connect(bassGain);
+                bass2.connect(bassGain);
+                bassGain.connect(filter);
+
+                bass1.start();
+                bass2.start();
+
+                bassOscillators.push(bass1, bass2);
+
+                // Play chord with detuned oscillators (80s analog warmth)
+                currentChord.forEach((freq, i) => {
+                    const osc1 = audioContext.createOscillator();
+                    const osc2 = audioContext.createOscillator();
+
+                    osc1.type = 'sawtooth';
+                    osc2.type = 'sawtooth';
+                    osc1.frequency.value = freq;
+                    osc2.frequency.value = freq;
+                    osc2.detune.value = 8; // Detune for analog warmth
+
+                    const oscGain = audioContext.createGain();
+                    oscGain.gain.value = 0.15;
+
+                    osc1.connect(oscGain);
+                    osc2.connect(oscGain);
+                    oscGain.connect(filter);
+
+                    osc1.start();
+                    osc2.start();
+
+                    bassOscillators.push(osc1, osc2);
+                });
+
+                chordIndex++;
+            }
+
+            // Play chords every 2 seconds (slower, more dramatic)
+            playChord();
+            const chordInterval = setInterval(() => {
+                if (isSynthPlaying) {
+                    playChord();
+                } else {
+                    clearInterval(chordInterval);
+                }
+            }, 2000);
+
+            // Add hi-hat/percussion
+            let beatCount = 0;
+            const beatInterval = setInterval(() => {
+                if (isSynthPlaying) {
+                    const noise = audioContext.createOscillator();
+                    const noiseGain = audioContext.createGain();
+
+                    noise.type = 'square';
+                    noise.frequency.value = 8000 + Math.random() * 2000;
+
+                    noiseGain.gain.setValueAtTime(0.01, audioContext.currentTime);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.05);
+
+                    noise.connect(noiseGain);
+                    noiseGain.connect(audioContext.destination);
+
+                    noise.start();
+                    noise.stop(audioContext.currentTime + 0.05);
+
+                    beatCount++;
+                } else {
+                    clearInterval(beatInterval);
+                }
+            }, 250);
+
+            // Arpeggio synth lead
+            let arpIndex = 0;
+            const arpNotes = [880, 1046.5, 1318.51, 1046.5]; // A5, C6, E6, C6
+
+            const arpInterval = setInterval(() => {
+                if (isSynthPlaying) {
+                    const lead = audioContext.createOscillator();
+                    const leadGain = audioContext.createGain();
+
+                    lead.type = 'triangle';
+                    lead.frequency.value = arpNotes[arpIndex % arpNotes.length];
+
+                    leadGain.gain.setValueAtTime(0.03, audioContext.currentTime);
+                    leadGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.4);
+
+                    lead.connect(leadGain);
+                    leadGain.connect(audioContext.destination);
+
+                    lead.start();
+                    lead.stop(audioContext.currentTime + 0.4);
+
+                    arpIndex++;
+                } else {
+                    clearInterval(arpInterval);
+                }
+            }, 500);
+
+            synthOscillator = bassOscillators[0];
+        }
+
+        function stopSynth() {
+            if (synthOscillator) {
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+                setTimeout(() => {
+                    if (synthOscillator) synthOscillator.stop();
+                }, 500);
+            }
+        }
+
+        // Konami Code Easter Egg
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        let konamiIndex = 0;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === konamiCode[konamiIndex]) {
+                konamiIndex++;
+                if (konamiIndex === konamiCode.length) {
+                    activateKonamiMode();
+                    konamiIndex = 0;
+                }
+            } else {
+                konamiIndex = 0;
+            }
+        });
+
+        function activateKonamiMode() {
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('easterEggModal').classList.add('show');
+            document.body.classList.add('konami-mode');
+            startMatrixRain();
+        }
+
+        function closeModal() {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('easterEggModal').classList.remove('show');
+        }
+
+        // Leet mode (1337 button)
+        function triggerLeetMode() {
+            const elements = document.querySelectorAll('h1, h2, .job-title, .company');
+            elements.forEach(el => {
+                el.textContent = convertToLeet(el.textContent);
+            });
+            alert('L33T M0D3 4CT1V4T3D! R3FR3SH T0 R3V3RT\n\nKonami Code: ↑ ↑ ↓ ↓ ← → ← → B A');
+        }
+
+        function convertToLeet(text) {
+            const leetMap = {
+                'A': '4', 'E': '3', 'I': '1', 'O': '0', 'S': '5', 'T': '7',
+                'a': '4', 'e': '3', 'i': '1', 'o': '0', 's': '5', 't': '7'
+            };
+            return text.split('').map(char => leetMap[char] || char).join('');
+        }
+
+        // Matrix rain effect
+        function startMatrixRain() {
+            const canvas = document.getElementById('matrixCanvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            canvas.classList.add('active');
+
+            function draw() {
+                ctx.fillStyle = 'rgba(10, 14, 39, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#00ff88';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            const interval = setInterval(draw, 33);
+            setTimeout(() => {
+                clearInterval(interval);
+                canvas.classList.remove('active');
+            }, 10000);
+        }
+
+        // Random glitch effects
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                document.body.style.filter = 'hue-rotate(180deg)';
+                setTimeout(() => {
+                    document.body.style.filter = 'none';
+                }, 100);
+            }
+        }, 3000);
+
+        // Console easter egg - 80s style
+        console.log('%c╔═══════════════════════════════════╗', 'color: #ff006e; font-size: 12px; font-weight: bold;');
+        console.log('%c║   🌴 WELCOME TO THE GRID 🌴      ║', 'color: #00f5ff; font-size: 16px; font-weight: bold;');
+        console.log('%c╚═══════════════════════════════════╝', 'color: #ff006e; font-size: 12px; font-weight: bold;');
+        console.log('%c>> SYSTEM ONLINE', 'color: #8338ec; font-size: 12px;');
+        console.log('%c>> Click "♪ SYNTH OFF" to activate synthwave audio', 'color: #ffbe0b; font-size: 12px;');
+        console.log('%c>> Try the Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A', 'color: #00f5ff; font-size: 12px;');
+        console.log('%c>> Press F12 anytime to hack the mainframe', 'color: #b794f6; font-size: 10px; font-style: italic;');
+
+        // Click counter easter egg
+        let clickCount = 0;
+        document.querySelector('h1').addEventListener('click', () => {
+            clickCount++;
+            if (clickCount === 5) {
+                alert('Stop clicking me! 😤');
+                clickCount = 0;
+            }
+        });
+    </script>
+</body>
+</html>
