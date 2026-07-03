@@ -3,729 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liam Kapeel - Security Engineer</title>
+    <meta name="description" content="Liam Kapeel's Kool Homepage!!! - Security Engineer">
+    <meta name="keywords" content="hacker, security, cybersecurity, homepage, cool, 1337">
+    <meta name="author" content="Liam Kapeel">
+    <title>::: Liam Kapeel's KOOL HomePage :::</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0d0221;
-            --bg-secondary: #1a0b2e;
-            --accent: #ff006e;
-            --accent-dim: #d90060;
-            --text-primary: #e0e0e0;
-            --text-secondary: #b794f6;
-            --glow: rgba(255, 0, 110, 0.5);
-            --retro-pink: #ff006e;
-            --retro-cyan: #00f5ff;
-            --retro-purple: #8338ec;
-            --retro-yellow: #ffbe0b;
-            --neon-blue: #3a86ff;
-        }
+        /* ~*~ Best viewed in Netscape Navigator 4.0 at 800x600 ~*~ */
 
         body {
-            font-family: 'Courier New', 'Consolas', monospace;
-            background: linear-gradient(180deg, #0d0221 0%, #1a0b2e 50%, #16001e 100%);
-            background-attachment: fixed;
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
+            /* Tiled star background - classic GeoCities */
+            background-color: #000033;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000033'/%3E%3Cg fill='%23ffff66'%3E%3Cpolygon points='12,4 13,9 18,9 14,12 15,17 12,14 9,17 10,12 6,9 11,9'/%3E%3Cpolygon points='44,28 45,33 50,33 46,36 47,41 44,38 41,41 42,36 38,33 43,33'/%3E%3C/g%3E%3Cg fill='%2300ffff'%3E%3Cpolygon points='28,44 29,49 34,49 30,52 31,57 28,54 25,57 26,52 22,49 27,49'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='55' cy='10' r='1'/%3E%3Ccircle cx='6' cy='40' r='1'/%3E%3Ccircle cx='35' cy='20' r='1'/%3E%3Ccircle cx='20' cy='58' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            color: #ffff00;
+            font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
         }
 
-        body.konami-mode {
-            animation: rainbowBg 3s infinite;
-        }
+        a { color: #00ffff; }
+        a:visited { color: #ff00ff; }
+        a:hover { color: #ff0000; background-color: #ffff00; }
 
-        @keyframes rainbowBg {
-            0% { background: linear-gradient(180deg, #0d0221 0%, #1a0b2e 100%); }
-            25% { background: linear-gradient(180deg, #1a0b2e 0%, #8338ec 100%); }
-            50% { background: linear-gradient(180deg, #ff006e 0%, #3a86ff 100%); }
-            75% { background: linear-gradient(180deg, #8338ec 0%, #00f5ff 100%); }
-            100% { background: linear-gradient(180deg, #0d0221 0%, #1a0b2e 100%); }
-        }
-
-        /* Animated background grid - 80s style */
-        .cyber-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                linear-gradient(90deg, rgba(255, 0, 110, 0.1) 1px, transparent 1px),
-                linear-gradient(rgba(0, 245, 255, 0.1) 1px, transparent 1px);
-            background-size: 40px 40px;
-            animation: gridScroll 20s linear infinite;
-            z-index: 0;
-            pointer-events: none;
-            perspective: 1000px;
-            transform-style: preserve-3d;
-        }
-
-        @keyframes gridScroll {
-            0% {
-                transform: translate(0, 0) rotateX(0deg);
-                background-position: 0 0;
-            }
-            100% {
-                transform: translate(40px, 40px) rotateX(1deg);
-                background-position: 40px 40px;
-            }
-        }
-
-        /* Retro sun/horizon */
-        .retro-sun {
-            position: fixed;
-            bottom: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(180deg, #ff006e, #ffbe0b);
-            border-radius: 50%;
-            z-index: 0;
-            opacity: 0.3;
-            box-shadow:
-                0 0 100px 40px rgba(255, 0, 110, 0.3),
-                0 0 200px 80px rgba(255, 190, 11, 0.2);
-            animation: pulseSun 4s ease-in-out infinite;
-        }
-
-        @keyframes pulseSun {
-            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.3; }
-            50% { transform: translateX(-50%) scale(1.1); opacity: 0.4; }
-        }
-
-        .horizon-lines {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 300px;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                repeating-linear-gradient(
-                    0deg,
-                    transparent,
-                    transparent 20px,
-                    rgba(255, 0, 110, 0.2) 20px,
-                    rgba(255, 0, 110, 0.2) 22px
-                );
-            transform: perspective(500px) rotateX(60deg);
-            transform-origin: bottom;
-        }
-
-        .container {
-            position: relative;
-            max-width: 1200px;
+        .wrapper {
+            width: 90%;
+            max-width: 780px;
             margin: 0 auto;
-            padding: 20px;
-            z-index: 1;
+            padding: 10px 0;
         }
 
-        /* Header */
-        header {
-            text-align: center;
-            padding: 60px 20px 40px;
-            border-bottom: 4px solid var(--retro-cyan);
-            border-top: 4px solid var(--retro-pink);
-            margin-bottom: 60px;
-            position: relative;
-            background: linear-gradient(90deg,
-                transparent 0%,
-                rgba(255, 0, 110, 0.1) 25%,
-                rgba(0, 245, 255, 0.1) 75%,
-                transparent 100%);
+        /* The big rainbow WordArt-style title */
+        .wordart {
+            font-family: "Impact", "Arial Black", sans-serif;
+            font-size: 52px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 10px 0;
+            color: #ff33cc;
+            text-shadow: 3px 3px 0px #000000, 0 0 12px #ff66ff;
         }
 
-        header::before,
-        header::after {
-            content: '▓▓▓▓▓▓▓▓▓▓';
-            position: absolute;
-            color: var(--retro-purple);
-            font-size: 0.6em;
-            opacity: 0.3;
+        blink, .blink {
+            animation: blinker 1s steps(2, start) infinite;
+        }
+        @keyframes blinker { to { visibility: hidden; } }
+
+        /* The classic beveled table "windows" */
+        table.retrobox {
+            width: 100%;
+            border: 4px ridge #c0c0c0;
+            background-color: #000066;
+            margin: 14px 0;
+            border-spacing: 0;
+        }
+        table.retrobox td.titlebar {
+            background-color: #000080;
+            color: #ffffff;
+            font-family: "Times New Roman", serif;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 4px 8px;
+            border-bottom: 2px solid #ffffff;
+            text-align: left;
+        }
+        table.retrobox td.body {
+            padding: 12px;
+            color: #ffff99;
+            font-size: 15px;
+            text-align: left;
+            line-height: 1.5;
         }
 
-        header::before {
-            top: 20px;
-            left: 20px;
+        .section-title {
+            font-family: "Impact", "Arial Black", sans-serif;
+            font-size: 28px;
+            color: #00ff00;
+            text-shadow: 2px 2px 0 #000, 0 0 8px #00ff00;
+            margin: 20px 0 6px 0;
         }
 
-        header::after {
-            bottom: 20px;
-            right: 20px;
-        }
-
-        h1 {
-            font-size: 4em;
-            font-weight: 700;
-            background: linear-gradient(90deg, #ff006e, #00f5ff, #8338ec, #ffbe0b);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
-            letter-spacing: 8px;
-            animation: retroGradient 5s ease infinite, glitchText 8s infinite;
-            text-transform: uppercase;
-            filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.5))
-                    drop-shadow(0 0 40px rgba(0, 245, 255, 0.3));
-        }
-
-        @keyframes retroGradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        @keyframes glitchText {
-            0%, 90%, 100% {
-                transform: translate(0);
-            }
-            92% {
-                transform: translate(-2px, 2px);
-            }
-            94% {
-                transform: translate(2px, -2px);
-            }
-            96% {
-                transform: translate(-2px, -2px);
-            }
-        }
-
-        .tagline {
-            font-size: 1.3em;
-            color: var(--text-secondary);
-            font-weight: 300;
-            margin-top: 10px;
-        }
-
-        .terminal-prompt {
-            display: inline-block;
-            color: var(--accent);
-            margin-right: 8px;
-            animation: blink 1.5s infinite;
-        }
-
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-
-        /* About Section - Terminal Style */
-        .about {
-            background: rgba(26, 11, 46, 0.8);
-            padding: 40px;
-            border-radius: 0;
-            border: 3px solid var(--retro-cyan);
-            margin-bottom: 60px;
-            box-shadow:
-                0 0 30px rgba(0, 245, 255, 0.3),
-                inset 0 0 100px rgba(255, 0, 110, 0.05);
-            position: relative;
-        }
-
-        .about::before {
-            content: '■ ■ ■';
-            position: absolute;
-            top: 10px;
-            right: 20px;
-            color: var(--retro-cyan);
-            font-size: 0.8em;
-            letter-spacing: 10px;
-        }
-
-        .about h2 {
-            color: var(--retro-cyan);
-            font-size: 2em;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            text-shadow: 0 0 10px rgba(0, 245, 255, 0.8);
-        }
-
-        .about p {
-            font-size: 1.1em;
-            line-height: 1.8;
-            color: var(--text-primary);
-            margin-bottom: 15px;
-        }
-
-        /* Experience Section */
-        .experience {
-            margin-bottom: 60px;
-        }
-
-        .experience h2 {
-            background: linear-gradient(90deg, #ff006e, #00f5ff, #8338ec);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 2.2em;
-            margin-bottom: 40px;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            text-align: center;
-            animation: retroGradient 4s ease infinite;
-            filter: drop-shadow(0 0 15px rgba(255, 0, 110, 0.4));
-        }
-
-        .certs h2 {
-            background: linear-gradient(90deg, #ff006e, #00f5ff, #8338ec);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 2.2em;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            text-align: center;
-            animation: retroGradient 4s ease infinite;
-            filter: drop-shadow(0 0 15px rgba(0, 245, 255, 0.4));
-        }
-
+        /* Job entries look like little inset panels */
         .job {
-            background: rgba(26, 11, 46, 0.6);
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 0;
-            border: 2px solid var(--retro-pink);
-            border-left: 6px solid var(--retro-cyan);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            border: 3px inset #808080;
+            background-color: #1a1a4d;
+            margin: 10px 0;
+            padding: 10px;
+            color: #ffffff;
+            text-align: left;
         }
+        .job .jt { color: #ff9900; font-weight: bold; font-size: 17px; }
+        .job .co { color: #00ffff; font-weight: bold; }
+        .job .dur { color: #ff66ff; font-style: italic; font-size: 13px; float: right; }
+        .job ul { margin: 6px 0 0 0; padding-left: 20px; }
+        .job li { color: #ffff99; margin-bottom: 3px; list-style-type: square; }
 
-        .job::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.1), rgba(0, 245, 255, 0.1));
-            transition: width 0.3s ease;
-        }
-
-        .job:hover::before {
-            width: 100%;
-        }
-
-        .job:hover {
-            transform: translateX(10px);
-            box-shadow:
-                0 0 30px rgba(255, 0, 110, 0.4),
-                0 0 50px rgba(0, 245, 255, 0.2);
-            border-left-color: var(--retro-yellow);
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .job-title {
-            font-size: 1.5em;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .company {
-            font-size: 1.2em;
-            color: var(--text-primary);
-            font-weight: 500;
-        }
-
-        .duration {
-            color: var(--text-secondary);
-            font-size: 0.95em;
-            font-style: italic;
-        }
-
-        .job-description {
-            color: var(--text-secondary);
-            margin-top: 15px;
-        }
-
-        .job-description ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .job-description li {
-            padding-left: 20px;
-            margin-bottom: 8px;
-            position: relative;
-        }
-
-        .job-description li::before {
-            content: '>';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
+        /* Tech badges as "buttons" */
+        .badge {
+            display: inline-block;
+            background: linear-gradient(#dddddd, #999999);
+            border: 2px outset #ffffff;
+            color: #000080;
+            font-family: "MS Sans Serif", "Tahoma", sans-serif;
+            font-size: 12px;
             font-weight: bold;
+            padding: 3px 8px;
+            margin: 3px;
         }
 
-        /* Skills/Certifications */
-        .certs {
-            margin-bottom: 60px;
-        }
-
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .cert-card {
-            background: linear-gradient(135deg, rgba(131, 56, 236, 0.2), rgba(255, 0, 110, 0.1));
-            padding: 25px;
-            border-radius: 0;
-            border: 3px solid var(--retro-purple);
-            border-top: 3px solid var(--retro-cyan);
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cert-card::before {
-            content: '◢◤';
-            position: absolute;
-            top: 5px;
-            right: 10px;
-            color: var(--retro-yellow);
-            font-size: 1.5em;
-            opacity: 0.4;
-        }
-
-        .cert-card:hover {
-            border-color: var(--retro-cyan);
-            box-shadow:
-                0 0 25px rgba(0, 245, 255, 0.5),
-                0 0 50px rgba(255, 0, 110, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .cert-card h3 {
-            color: var(--retro-pink);
-            font-size: 1.2em;
-            text-shadow: 0 0 8px rgba(255, 0, 110, 0.6);
-            text-align: center;
-            width: 100%;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 4px solid var(--retro-pink);
-            border-bottom: 4px solid var(--retro-cyan);
-            margin-top: 60px;
-            background: linear-gradient(90deg,
-                transparent 0%,
-                rgba(131, 56, 236, 0.1) 50%,
-                transparent 100%);
-        }
-
-        footer p {
-            color: var(--retro-cyan);
-            font-size: 0.95em;
-            text-shadow: 0 0 5px rgba(0, 245, 255, 0.5);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5em;
-            }
-
-            .tagline {
-                font-size: 1.1em;
-            }
-
-            .job-header {
-                flex-direction: column;
-            }
-
-            .about {
-                padding: 25px;
-            }
-        }
-
-        /* Tech stack badges */
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .tech-badge {
-            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(131, 56, 236, 0.2));
-            color: var(--retro-cyan);
-            padding: 8px 16px;
-            border-radius: 0;
-            font-size: 0.85em;
-            border: 2px solid var(--retro-purple);
-            text-shadow: 0 0 5px rgba(0, 245, 255, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .tech-badge:hover {
-            background: linear-gradient(135deg, rgba(255, 0, 110, 0.4), rgba(131, 56, 236, 0.4));
-            border-color: var(--retro-cyan);
-            transform: scale(1.05);
-            box-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
-        }
-
-        /* Easter egg modal */
-        .easter-egg-modal {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--bg-secondary);
-            border: 3px solid var(--accent);
-            padding: 40px;
-            border-radius: 15px;
-            z-index: 9999;
-            box-shadow: 0 0 50px rgba(0, 255, 136, 0.5);
-            text-align: center;
-            animation: modalAppear 0.5s ease;
-        }
-
-        .easter-egg-modal.show {
-            display: block;
-        }
-
-        @keyframes modalAppear {
-            0% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(0.5);
-            }
-            100% {
-                opacity: 1;
-                transform: translate(-50%, -50%) scale(1);
-            }
-        }
-
-        .easter-egg-modal h2 {
-            color: var(--retro-pink);
-            text-shadow: 0 0 10px var(--retro-pink);
-            margin-bottom: 20px;
-            font-size: 2em;
-        }
-
-        .easter-egg-modal p {
-            color: var(--text-primary);
-            margin-bottom: 20px;
-            font-size: 1.2em;
-        }
-
-        .easter-egg-modal button {
-            background: var(--accent);
-            color: var(--bg-primary);
-            border: none;
-            padding: 10px 30px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1.1em;
+        /* Cert cards as certificate-looking boxes */
+        .cert {
+            display: inline-block;
+            width: 45%;
+            min-width: 200px;
+            border: 4px double #ffcc00;
+            background-color: #330033;
+            color: #ffff00;
+            padding: 12px;
+            margin: 6px;
             font-weight: bold;
-            transition: all 0.3s;
+            box-sizing: border-box;
+            vertical-align: top;
         }
 
-        .easter-egg-modal button:hover {
-            background: var(--accent-dim);
-            box-shadow: 0 0 20px var(--glow);
+        marquee { margin: 8px 0; }
+
+        .counter {
+            display: inline-block;
+            background-color: #000;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            font-family: "Courier New", monospace;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 2px 6px;
+            letter-spacing: 4px;
         }
 
-        .overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 9998;
+        hr.rainbow {
+            height: 6px;
+            border: 0;
+            background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #33ff00, #00ffff, #3300ff, #cc00ff, #ff0000);
+            background-size: 200% 100%;
+            animation: slidehr 3s linear infinite;
         }
+        @keyframes slidehr { to { background-position: 200% 0; } }
 
-        .overlay.show {
-            display: block;
-        }
-
-        /* Scanlines effect */
-        .scanlines {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(0, 0, 0, 0.15),
-                rgba(0, 0, 0, 0.15) 1px,
-                transparent 1px,
-                transparent 2px
-            );
-            opacity: 0.3;
-        }
-
-        /* Hidden leet text */
-        .leet-secret {
-            position: fixed;
-            bottom: 10px;
-            right: 10px;
-            font-size: 10px;
-            color: rgba(0, 255, 136, 0.2);
-            font-family: monospace;
-            user-select: none;
+        .midi-btn {
+            background: linear-gradient(#c0c0c0, #808080);
+            border: 3px outset #ffffff;
+            color: #000080;
+            font-family: "MS Sans Serif", "Tahoma", sans-serif;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 5px 14px;
             cursor: pointer;
-            transition: all 0.3s;
+        }
+        .midi-btn:active { border-style: inset; }
+
+        .signature {
+            font-family: "Comic Sans MS", cursive;
+            color: #ff66ff;
         }
 
-        .leet-secret:hover {
-            color: var(--accent);
-            text-shadow: 0 0 10px var(--glow);
+        .webring {
+            background-color: #333333;
+            border: 2px groove #cccccc;
+            padding: 8px;
+            font-size: 12px;
+            font-family: "MS Sans Serif", sans-serif;
+            color: #ffffff;
+            display: inline-block;
+        }
+        .webring a { color: #ffff00; text-decoration: none; font-weight: bold; }
+
+        /* fake "under construction" bar built from CSS - no external gif */
+        .construction {
+            height: 22px;
+            background: repeating-linear-gradient(45deg, #ffcc00 0 14px, #000000 14px 28px);
+            border: 2px solid #000;
+            margin: 6px auto;
+            width: 60%;
+            box-shadow: inset 0 0 0 2px #ffcc00;
         }
 
-        /* Matrix-style falling characters */
-        .matrix-rain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0;
-            transition: opacity 1s;
-        }
+        .footer-txt { font-size: 12px; color: #cccccc; }
 
-        .matrix-rain.active {
-            opacity: 0.15;
-        }
-
-        /* Synth wave button */
-        .synth-button {
-            position: fixed;
-            bottom: 10px;
-            left: 10px;
-            background: linear-gradient(135deg, var(--retro-pink), var(--retro-purple));
-            color: white;
-            border: 2px solid var(--retro-cyan);
-            padding: 10px 20px;
-            cursor: pointer;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-            z-index: 10000;
-            transition: all 0.3s ease;
-            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
-        }
-
-        .synth-button:hover {
-            box-shadow: 0 0 20px rgba(255, 0, 110, 0.8);
-            transform: scale(1.05);
-        }
-
-        .synth-button.active {
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 110, 0.5); }
-            50% { box-shadow: 0 0 40px rgba(0, 245, 255, 0.8); }
+        @media (max-width: 600px) {
+            .wordart { font-size: 32px; }
+            .cert { width: 90%; }
         }
     </style>
 </head>
 <body>
-    <div class="retro-sun"></div>
-    <div class="horizon-lines"></div>
-    <div class="cyber-bg"></div>
-    <div class="scanlines"></div>
-    <canvas class="matrix-rain" id="matrixCanvas"></canvas>
+<!-- ~*~*~*~ WELCOME TO MY CORNER OF CYBERSPACE ~*~*~*~ -->
 
-    <button class="synth-button" id="synthButton" onclick="toggleSynth()">
-        ♪ SYNTH OFF
-    </button>
+<marquee behavior="alternate" scrollamount="6" style="background:#000080;color:#ffff00;font-weight:bold;padding:4px;">
+    ★彡 W3LC0M3 2 L14M K4P33L'5 0FF1C14L H0M3P4G3 !!! ★彡 H4CK TH3 PL4N3T !!! 彡★
+</marquee>
 
-    <div class="overlay" id="overlay"></div>
-    <div class="easter-egg-modal" id="easterEggModal">
-        <h2>1337 H4X0R D3T3CT3D</h2>
-        <p>You found the Konami Code! Welcome to the Matrix...</p>
-        <button onclick="closeModal()">H4CK TH3 PL4N3T</button>
+<div class="wrapper">
+
+    <div class="wordart">Liam Kapeel</div>
+    <div class="blink" style="font-size:16px;color:#ff0000;font-weight:bold;">
+        ~*~ "Full-Stack" Security Engineer ~*~
     </div>
 
-    <div class="leet-secret" onclick="triggerLeetMode()" title="Click me if you speak 1337">
-        1337
+    <div class="construction"></div>
+    <div style="font-size:12px;color:#ffcc00;font-weight:bold;">
+        🚧 THIS PAGE IS UNDER CONSTRUCTION 🚧 Pardon my dust!
     </div>
 
-    <div class="container">
-        <header>
-            <h1>LIAM KAPEEL</h1>
-            <p class="tagline"><span class="terminal-prompt">></span> "Full-Stack" Security Engineer</p>
-        </header>
+    <hr class="rainbow">
 
-        <section class="about">
-            <h2>$ whoami</h2>
-            <p>Cybersecurity leader with 5+ years of hands-on experience in red and blue team ops, threat detection, incident response, and security leadership.</p>
-            <p>At 16, I led a SaaS startup through SOC 2 compliance in AWS. By 18, I was a Lead Security Engineer overseeing EDR, SIEM, and critical infrastructure.</p>
-            <p>Today I lead security operations at GLPMC, protecting a portfolio of businesses, running internal MDR programs, and advising executive leadership on security strategy. I've deployed tools like CrowdStrike, Rapid7, Carbon Black, and LogRhythm, and have a track record of building scalable, measurable defenses.</p>
-            <div class="tech-stack">
-                <span class="tech-badge">CrowdStrike</span>
-                <span class="tech-badge">Rapid7</span>
-                <span class="tech-badge">Carbon Black</span>
-                <span class="tech-badge">LogRhythm</span>
-                <span class="tech-badge">Qualys</span>
-                <span class="tech-badge">AWS</span>
-                <span class="tech-badge">SIEM</span>
-                <span class="tech-badge">EDR</span>
-            </div>
-        </section>
+    <div>
+        <button class="midi-btn" id="midiBtn" onclick="toggleMidi()">♫ Play MIDI</button>
+        &nbsp;&nbsp;
+        <span style="font-size:11px;color:#aaaaaa;">(turn on ur speakers!! 🔊)</span>
+    </div>
 
-        <section class="experience">
-            <h2>// Experience</h2>
+    <br>
 
-            <div class="job">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Head of Security</div>
-                        <div class="company">GLPMC</div>
-                    </div>
-                    <div class="duration">May 2024 - Present</div>
-                </div>
-                <div class="job-description">
-                    Leading security operations for a portfolio of businesses, managing MDR programs, and advising executives on security strategy.
-                </div>
-            </div>
+    <!-- ABOUT -->
+    <table class="retrobox">
+        <tr><td class="titlebar">&#9632; C:\ABOUT_ME.TXT</td></tr>
+        <tr><td class="body">
+            <p><b>&gt;&gt;</b> Security engineer &amp; architect specializing in <font color="#00ff00"><b>cloud-native</b></font> and <font color="#00ff00"><b>crypto</b></font> environments, with experience leading security programs across DeFi, financial services, and high-growth technology organizations.</p>
+            <p><b>&gt;&gt;</b> My background spans offensive security, detection engineering, incident response, and governance design. I've built and operated <font color="#ffcc00">full-spectrum security programs</font> &mdash; SIEM/MDR pipelines, cloud hardening frameworks, wallet &amp; multi-sig operational security, and adversarial simulation. I work across <font color="#ff0000"><b>red</b></font> and <font color="#00ffff"><b>blue</b></font> disciplines to find real-world attack paths and implement durable, measurable defenses.</p>
+            <p><b>&gt;&gt;</b> Currently <b>Head of Security at Groom Lake</b>, I design scalable security architecture for crypto-native teams and cloud-first organizations operating in high-risk environments. My work emphasizes practical risk reduction, operational resilience, and clear executive communication &mdash; not just tool deployment.</p>
+            <p><b>&gt;&gt;</b> I'm particularly interested in adversary behavior, detection strategy, and building security programs that balance speed with strong foundational controls.</p>
+            <p align="center">
+                <span class="badge">CrowdStrike</span><span class="badge">Rapid7</span><span class="badge">Carbon Black</span><span class="badge">LogRhythm</span><span class="badge">Qualys</span><span class="badge">AWS</span><span class="badge">SIEM</span><span class="badge">EDR</span>
+            </p>
+        </td></tr>
+    </table>
+
+    <hr class="rainbow">
+
+    <!-- EXPERIENCE -->
+    <div class="section-title">~ My Experience ~</div>
+    <table class="retrobox">
+        <tr><td class="titlebar">&#9632; C:\RESUME\EXPERIENCE.EXE</td></tr>
+        <tr><td class="body">
 
             <div class="job">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Lead Security Engineer / Purple Teamer</div>
-                        <div class="company">GLPMC</div>
-                    </div>
-                    <div class="duration">Dec 2023 - May 2024</div>
+                <div class="co">Groom Lake Private Military and Intelligence Corporation</div>
+
+                <div style="border-left:3px solid #ff9900; padding-left:10px; margin-top:8px;">
+                    <span class="dur">May 2024 - Present</span>
+                    <div class="jt">Head of Security</div>
+                    <ul>
+                        <li>Lead security operations for a portfolio of businesses</li>
+                        <li>Manage internal MDR programs across the portfolio</li>
+                        <li>Advise executive leadership on security strategy</li>
+                    </ul>
                 </div>
-                <div class="job-description">
+
+                <div style="border-left:3px solid #00ffff; padding-left:10px; margin-top:12px;">
+                    <span class="dur">Dec 2023 - May 2024</span>
+                    <div class="jt">Lead Security Engineer / Purple Teamer</div>
                     <ul>
                         <li>Performed security assessments against client environments</li>
-                        <li>Designed & implemented governance for DeFi projects</li>
+                        <li>Designed &amp; implemented governance for DeFi projects</li>
                         <li>Assisted government entities in locating APTs</li>
                         <li>Launched internal security programs for startups</li>
                         <li>Provided security education to co-founders and executives</li>
@@ -734,401 +272,166 @@
             </div>
 
             <div class="job">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Security Engineer</div>
-                        <div class="company">Addition Financial Credit Union</div>
-                    </div>
-                    <div class="duration">Nov 2022 - Dec 2023</div>
-                </div>
-                <div class="job-description">
-                    <ul>
-                        <li>Managed CrowdStrike Falcon, Carbon Black, and Rapid7 InsightIDR</li>
-                        <li>Oversaw Qualys for vulnerability management and compliance</li>
-                        <li>Led incident response efforts and managed security team</li>
-                        <li>Conducted Red Team/Blue Team exercises</li>
-                        <li>Designed enterprise-wide phishing simulation campaigns</li>
-                        <li>Secured ATMs against physical and cyber threats</li>
-                    </ul>
-                </div>
+                <span class="dur">Nov 2022 - Dec 2023</span>
+                <div class="jt">Security Engineer</div>
+                <div class="co">Addition Financial Credit Union</div>
+                <ul>
+                    <li>Managed CrowdStrike Falcon, Carbon Black, and Rapid7 InsightIDR</li>
+                    <li>Oversaw Qualys for vulnerability management and compliance</li>
+                    <li>Led incident response efforts and managed security team</li>
+                    <li>Conducted Red Team/Blue Team exercises</li>
+                    <li>Designed enterprise-wide phishing simulation campaigns</li>
+                    <li>Secured ATMs against physical and cyber threats</li>
+                </ul>
             </div>
 
             <div class="job">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Security Engineer / Red Teamer</div>
-                        <div class="company">Composable Finance</div>
-                    </div>
-                    <div class="duration">May 2022 - Dec 2022</div>
-                </div>
-                <div class="job-description">
-                    <ul>
-                        <li>Performed cloud environment migration</li>
-                        <li>Conducted and managed red team operations</li>
-                        <li>Engineered SIEM environment</li>
-                        <li>Performed vulnerability assessments for Linux servers</li>
-                    </ul>
-                </div>
+                <span class="dur">May 2022 - Dec 2022</span>
+                <div class="jt">Security Engineer / Red Teamer</div>
+                <div class="co">Composable Finance</div>
+                <ul>
+                    <li>Performed cloud environment migration</li>
+                    <li>Conducted and managed red team operations</li>
+                    <li>Engineered SIEM environment</li>
+                    <li>Performed vulnerability assessments for Linux servers</li>
+                </ul>
             </div>
 
             <div class="job">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Jr Security Engineer</div>
-                        <div class="company">Forest Park</div>
-                    </div>
-                    <div class="duration">Jul 2021 - May 2022</div>
-                </div>
-                <div class="job-description">
-                    <ul>
-                        <li>Assisted in SOC 2 compliance (at 16 years old)</li>
-                        <li>OWASP/Penetration testing methodologies</li>
-                        <li>Vulnerability assessment and remediation</li>
-                        <li>Incident response and app security</li>
-                        <li>Managed & created group policies</li>
-                    </ul>
-                </div>
+                <span class="dur">Jul 2021 - May 2022</span>
+                <div class="jt">Jr Security Engineer</div>
+                <div class="co">Forest Park</div>
+                <ul>
+                    <li>Assisted in SOC 2 compliance (at 16 years old)</li>
+                    <li>OWASP/Penetration testing methodologies</li>
+                    <li>Vulnerability assessment and remediation</li>
+                    <li>Incident response and app security</li>
+                    <li>Managed &amp; created group policies</li>
+                </ul>
             </div>
 
             <div class="job">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Information Security Analyst</div>
-                        <div class="company">Forest Park</div>
-                    </div>
-                    <div class="duration">Jan 2021 - Jul 2021</div>
-                </div>
-                <div class="job-description">
-                    <ul>
-                        <li>Secured endpoint clients</li>
-                        <li>Assisted in SOC compliance</li>
-                        <li>Incident response and vulnerability assessment</li>
-                    </ul>
-                </div>
+                <span class="dur">Jan 2021 - Jul 2021</span>
+                <div class="jt">Information Security Analyst</div>
+                <div class="co">Forest Park</div>
+                <ul>
+                    <li>Secured endpoint clients</li>
+                    <li>Assisted in SOC compliance</li>
+                    <li>Incident response and vulnerability assessment</li>
+                </ul>
             </div>
-        </section>
 
-        <section class="certs">
-            <h2>// Certifications</h2>
-            <div class="cert-grid">
-                <div class="cert-card">
-                    <h3>CompTIA Security+</h3>
-                </div>
-                <div class="cert-card">
-                    <h3>CompTIA Network+</h3>
-                </div>
-                <div class="cert-card">
-                    <h3>AWS Cloud Practitioner</h3>
-                </div>
-                <div class="cert-card">
-                    <h3>Cyber Security Professional</h3>
-                </div>
-            </div>
-        </section>
+        </td></tr>
+    </table>
 
-        <footer>
-            <p>&copy; 2025 Liam Kapeel. Built for breaking things and fixing them.</p>
-        </footer>
+    <hr class="rainbow">
+
+    <!-- CERTS -->
+    <div class="section-title">~ My Kool Certificationz ~</div>
+    <div>
+        <div class="cert">🏆 CompTIA SecAI+<br><span style="font-size:11px;color:#00ffff;"><a href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/acbeee0cd1e44c47b55de7206af43612" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
+        <div class="cert">🏆 CompTIA Security+<br><span style="font-size:11px;color:#00ffff;"><a href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/CKRTY2C7L850V8C5" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
+        <div class="cert">🏆 CompTIA Network+<br><span style="font-size:11px;color:#00ffff;"><a href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/6GYXFYG7RZ06V5CL" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
+        <div class="cert">🏆 AWS Cloud Practitioner<br><span style="font-size:11px;color:#00ffff;"><a href="https://www.credly.com/badges/6f336302-b1ec-4f90-a8e1-42edf6024b6c/linked_in_profile" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
+        <div class="cert">🏆 Cyber Security Professional<br><span style="font-size:12px;color:#00ffff;">UCF Cybersecurity Training</span><br><span style="font-size:11px;color:#00ffff;"><a href="https://badgr.com/public/assertions/OhpC5AanRXKeYA9xLCoPqQ?identity__email=liamkapeel%40gmail.com" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
     </div>
 
-    <script>
-        // Web Audio API Synth
-        let audioContext;
-        let synthOscillator;
-        let gainNode;
-        let isSynthPlaying = false;
+    <hr class="rainbow">
 
-        function initAudio() {
-            if (!audioContext) {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            }
+    <!-- GUESTBOOK / CONTACT -->
+    <table class="retrobox">
+        <tr><td class="titlebar">&#9632; SIGN MY GUESTBOOK !!!</td></tr>
+        <tr><td class="body" style="text-align:center;">
+            <a href="mailto:hercules@groomla.ke"><b>[ 📧 E-Mail Me ]</b></a> &nbsp;
+            <a href="#" onclick="alert('Thanx 4 signing my guestbook!! :o)'); return false;"><b>[ 📖 Sign Guestbook ]</b></a> &nbsp;
+            <a href="#" onclick="alert('U R visitor #000042 !!! Congratz!!'); return false;"><b>[ ⭐ Add 2 Favorites ]</b></a>
+        </td></tr>
+    </table>
+
+    <br><br>
+
+    <!-- VISITOR COUNTER -->
+    <div>
+        <span style="font-size:13px;color:#ffffff;">You are visitor number:</span><br>
+        <span class="counter" id="visitorCounter">00000042</span>
+    </div>
+
+    <br>
+
+    <!-- BADGES -->
+    <div>
+        <span class="badge" style="background:linear-gradient(#3333cc,#000066);color:#fff;border-color:#6666ff;">Best viewed in Netscape 4.0</span>
+        <span class="badge" style="background:linear-gradient(#cc0000,#660000);color:#fff;border-color:#ff6666;">800x600</span>
+        <span class="badge" style="background:linear-gradient(#009900,#003300);color:#fff;border-color:#66ff66;">HTML 4.0 Valid</span>
+        <span class="badge" style="background:linear-gradient(#996600,#332200);color:#fff;border-color:#ffcc66;">Made with Notepad</span>
+    </div>
+
+    <hr class="rainbow">
+
+    <blink style="color:#ff0000;font-weight:bold;">&#9829; H4CK TH3 PL4N3T &#9829;</blink>
+
+    <p class="footer-txt">
+        &copy; 2025 Liam Kapeel &nbsp;-&nbsp; Built for breaking things and fixing them.<br>
+        <span class="signature">~ Last updated: 07/02/2025 ~</span><br>
+        This page has been graciously hosted on the World Wide Web.
+    </p>
+
+    <br>
+</div>
+
+<script>
+    /* ================= FAKE VISITOR COUNTER ================= */
+    (function () {
+        var n = parseInt(localStorage.getItem('geoVisits') || '41', 10) + 1;
+        localStorage.setItem('geoVisits', n);
+        var s = ('00000000' + n).slice(-8);
+        var el = document.getElementById('visitorCounter');
+        if (el) el.textContent = s;
+    })();
+
+    /* ================= MIDI-STYLE SYNTH ================= */
+    /* A cheerful looping 8-bit tune via Web Audio - mimics an old .mid */
+    var audioCtx = null, midiPlaying = false, midiTimer = null, noteIdx = 0;
+    // Simple happy melody (freqs in Hz), 0 = rest
+    var melody = [523.25, 587.33, 659.25, 523.25, 659.25, 783.99, 659.25, 587.33,
+                  523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25];
+
+    function toggleMidi() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        var btn = document.getElementById('midiBtn');
+        if (!midiPlaying) {
+            midiPlaying = true;
+            btn.textContent = '♫ Stop MIDI';
+            playNextNote();
+            midiTimer = setInterval(playNextNote, 240);
+        } else {
+            midiPlaying = false;
+            btn.textContent = '♫ Play MIDI';
+            clearInterval(midiTimer);
         }
+    }
 
-        function toggleSynth() {
-            initAudio();
-            const button = document.getElementById('synthButton');
+    function playNextNote() {
+        if (!midiPlaying) return;
+        var freq = melody[noteIdx % melody.length];
+        noteIdx++;
+        if (!freq) return;
+        var osc = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        osc.type = 'square';               // classic chiptune sound
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.22);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.24);
+    }
 
-            if (!isSynthPlaying) {
-                startSynth();
-                button.textContent = '♪ SYNTH ON';
-                button.classList.add('active');
-                isSynthPlaying = true;
-            } else {
-                stopSynth();
-                button.textContent = '♪ SYNTH OFF';
-                button.classList.remove('active');
-                isSynthPlaying = false;
-            }
-        }
-
-        function startSynth() {
-            // 80s-style chord progression: Am - F - C - G
-            const chordProgression = [
-                [220, 261.63, 329.63],  // Am (A3, C4, E4)
-                [174.61, 220, 261.63],  // F (F3, A3, C4)
-                [130.81, 164.81, 196],  // C (C3, E3, G3)
-                [196, 246.94, 293.66]   // G (G3, B3, D4)
-            ];
-
-            let chordIndex = 0;
-            let bassOscillators = [];
-
-            gainNode = audioContext.createGain();
-            gainNode.gain.value = 0.08;
-            gainNode.connect(audioContext.destination);
-
-            // Bass synth with filter
-            const filter = audioContext.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.value = 800;
-            filter.Q.value = 5;
-            filter.connect(gainNode);
-
-            function playChord() {
-                if (!isSynthPlaying) return;
-
-                // Stop previous oscillators
-                bassOscillators.forEach(osc => osc.stop());
-                bassOscillators = [];
-
-                const currentChord = chordProgression[chordIndex % chordProgression.length];
-
-                // Play bass note (doubled octave lower for thickness)
-                const bass1 = audioContext.createOscillator();
-                bass1.type = 'sawtooth';
-                bass1.frequency.value = currentChord[0] / 2;
-
-                const bass2 = audioContext.createOscillator();
-                bass2.type = 'sawtooth';
-                bass2.frequency.value = currentChord[0] / 2;
-                bass2.detune.value = 5; // Slight detune for thickness
-
-                const bassGain = audioContext.createGain();
-                bassGain.gain.value = 0.4;
-
-                bass1.connect(bassGain);
-                bass2.connect(bassGain);
-                bassGain.connect(filter);
-
-                bass1.start();
-                bass2.start();
-
-                bassOscillators.push(bass1, bass2);
-
-                // Play chord with detuned oscillators (80s analog warmth)
-                currentChord.forEach((freq, i) => {
-                    const osc1 = audioContext.createOscillator();
-                    const osc2 = audioContext.createOscillator();
-
-                    osc1.type = 'sawtooth';
-                    osc2.type = 'sawtooth';
-                    osc1.frequency.value = freq;
-                    osc2.frequency.value = freq;
-                    osc2.detune.value = 8; // Detune for analog warmth
-
-                    const oscGain = audioContext.createGain();
-                    oscGain.gain.value = 0.15;
-
-                    osc1.connect(oscGain);
-                    osc2.connect(oscGain);
-                    oscGain.connect(filter);
-
-                    osc1.start();
-                    osc2.start();
-
-                    bassOscillators.push(osc1, osc2);
-                });
-
-                chordIndex++;
-            }
-
-            // Play chords every 2 seconds (slower, more dramatic)
-            playChord();
-            const chordInterval = setInterval(() => {
-                if (isSynthPlaying) {
-                    playChord();
-                } else {
-                    clearInterval(chordInterval);
-                }
-            }, 2000);
-
-            // Add hi-hat/percussion
-            let beatCount = 0;
-            const beatInterval = setInterval(() => {
-                if (isSynthPlaying) {
-                    const noise = audioContext.createOscillator();
-                    const noiseGain = audioContext.createGain();
-
-                    noise.type = 'square';
-                    noise.frequency.value = 8000 + Math.random() * 2000;
-
-                    noiseGain.gain.setValueAtTime(0.01, audioContext.currentTime);
-                    noiseGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.05);
-
-                    noise.connect(noiseGain);
-                    noiseGain.connect(audioContext.destination);
-
-                    noise.start();
-                    noise.stop(audioContext.currentTime + 0.05);
-
-                    beatCount++;
-                } else {
-                    clearInterval(beatInterval);
-                }
-            }, 250);
-
-            // Arpeggio synth lead
-            let arpIndex = 0;
-            const arpNotes = [880, 1046.5, 1318.51, 1046.5]; // A5, C6, E6, C6
-
-            const arpInterval = setInterval(() => {
-                if (isSynthPlaying) {
-                    const lead = audioContext.createOscillator();
-                    const leadGain = audioContext.createGain();
-
-                    lead.type = 'triangle';
-                    lead.frequency.value = arpNotes[arpIndex % arpNotes.length];
-
-                    leadGain.gain.setValueAtTime(0.03, audioContext.currentTime);
-                    leadGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.4);
-
-                    lead.connect(leadGain);
-                    leadGain.connect(audioContext.destination);
-
-                    lead.start();
-                    lead.stop(audioContext.currentTime + 0.4);
-
-                    arpIndex++;
-                } else {
-                    clearInterval(arpInterval);
-                }
-            }, 500);
-
-            synthOscillator = bassOscillators[0];
-        }
-
-        function stopSynth() {
-            if (synthOscillator) {
-                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
-                setTimeout(() => {
-                    if (synthOscillator) synthOscillator.stop();
-                }, 500);
-            }
-        }
-
-        // Konami Code Easter Egg
-        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-        let konamiIndex = 0;
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === konamiCode[konamiIndex]) {
-                konamiIndex++;
-                if (konamiIndex === konamiCode.length) {
-                    activateKonamiMode();
-                    konamiIndex = 0;
-                }
-            } else {
-                konamiIndex = 0;
-            }
-        });
-
-        function activateKonamiMode() {
-            document.getElementById('overlay').classList.add('show');
-            document.getElementById('easterEggModal').classList.add('show');
-            document.body.classList.add('konami-mode');
-            startMatrixRain();
-        }
-
-        function closeModal() {
-            document.getElementById('overlay').classList.remove('show');
-            document.getElementById('easterEggModal').classList.remove('show');
-        }
-
-        // Leet mode (1337 button)
-        function triggerLeetMode() {
-            const elements = document.querySelectorAll('h1, h2, .job-title, .company');
-            elements.forEach(el => {
-                el.textContent = convertToLeet(el.textContent);
-            });
-            alert('L33T M0D3 4CT1V4T3D! R3FR3SH T0 R3V3RT\n\nKonami Code: ↑ ↑ ↓ ↓ ← → ← → B A');
-        }
-
-        function convertToLeet(text) {
-            const leetMap = {
-                'A': '4', 'E': '3', 'I': '1', 'O': '0', 'S': '5', 'T': '7',
-                'a': '4', 'e': '3', 'i': '1', 'o': '0', 's': '5', 't': '7'
-            };
-            return text.split('').map(char => leetMap[char] || char).join('');
-        }
-
-        // Matrix rain effect
-        function startMatrixRain() {
-            const canvas = document.getElementById('matrixCanvas');
-            const ctx = canvas.getContext('2d');
-
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-            const fontSize = 14;
-            const columns = canvas.width / fontSize;
-            const drops = Array(Math.floor(columns)).fill(1);
-
-            canvas.classList.add('active');
-
-            function draw() {
-                ctx.fillStyle = 'rgba(10, 14, 39, 0.05)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                ctx.fillStyle = '#00ff88';
-                ctx.font = fontSize + 'px monospace';
-
-                for (let i = 0; i < drops.length; i++) {
-                    const text = chars[Math.floor(Math.random() * chars.length)];
-                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                        drops[i] = 0;
-                    }
-                    drops[i]++;
-                }
-            }
-
-            const interval = setInterval(draw, 33);
-            setTimeout(() => {
-                clearInterval(interval);
-                canvas.classList.remove('active');
-            }, 10000);
-        }
-
-        // Random glitch effects
-        setInterval(() => {
-            if (Math.random() > 0.95) {
-                document.body.style.filter = 'hue-rotate(180deg)';
-                setTimeout(() => {
-                    document.body.style.filter = 'none';
-                }, 100);
-            }
-        }, 3000);
-
-        // Console easter egg - 80s style
-        console.log('%c╔═══════════════════════════════════╗', 'color: #ff006e; font-size: 12px; font-weight: bold;');
-        console.log('%c║   🌴 WELCOME TO THE GRID 🌴      ║', 'color: #00f5ff; font-size: 16px; font-weight: bold;');
-        console.log('%c╚═══════════════════════════════════╝', 'color: #ff006e; font-size: 12px; font-weight: bold;');
-        console.log('%c>> SYSTEM ONLINE', 'color: #8338ec; font-size: 12px;');
-        console.log('%c>> Click "♪ SYNTH OFF" to activate synthwave audio', 'color: #ffbe0b; font-size: 12px;');
-        console.log('%c>> Try the Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A', 'color: #00f5ff; font-size: 12px;');
-        console.log('%c>> Press F12 anytime to hack the mainframe', 'color: #b794f6; font-size: 10px; font-style: italic;');
-
-        // Click counter easter egg
-        let clickCount = 0;
-        document.querySelector('h1').addEventListener('click', () => {
-            clickCount++;
-            if (clickCount === 5) {
-                alert('Stop clicking me! 😤');
-                clickCount = 0;
-            }
-        });
-    </script>
+    /* ================= CONSOLE EASTER EGG ================= */
+    console.log('%c★彡 W3LC0M3 2 TH3 W3B 彡★', 'color:#ff00ff;font-size:18px;font-weight:bold;');
+    console.log('%c>> Best viewed in Netscape Navigator 4.0', 'color:#00ffff;');
+</script>
 </body>
 </html>
