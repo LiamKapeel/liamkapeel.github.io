@@ -3,435 +3,381 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Liam Kapeel's Kool Homepage!!! - Security Engineer">
-    <meta name="keywords" content="hacker, security, cybersecurity, homepage, cool, 1337">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Liam Kapeel is a security engineer specializing in security operations, detection engineering, and incident response for cloud-native and crypto organizations.">
     <meta name="author" content="Liam Kapeel">
-    <title>::: Liam Kapeel's KOOL HomePage :::</title>
-    <style>
-        /* ~*~ Best viewed in Netscape Navigator 4.0 at 800x600 ~*~ */
-
-        body {
-            /* Tiled star background - classic GeoCities */
-            background-color: #000033;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000033'/%3E%3Cg fill='%23ffff66'%3E%3Cpolygon points='12,4 13,9 18,9 14,12 15,17 12,14 9,17 10,12 6,9 11,9'/%3E%3Cpolygon points='44,28 45,33 50,33 46,36 47,41 44,38 41,41 42,36 38,33 43,33'/%3E%3C/g%3E%3Cg fill='%2300ffff'%3E%3Cpolygon points='28,44 29,49 34,49 30,52 31,57 28,54 25,57 26,52 22,49 27,49'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='55' cy='10' r='1'/%3E%3Ccircle cx='6' cy='40' r='1'/%3E%3Ccircle cx='35' cy='20' r='1'/%3E%3Ccircle cx='20' cy='58' r='1'/%3E%3C/g%3E%3C/svg%3E");
-            color: #ffff00;
-            font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        a { color: #00ffff; }
-        a:visited { color: #ff00ff; }
-        a:hover { color: #ff0000; background-color: #ffff00; }
-
-        .wrapper {
-            width: 90%;
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 10px 0;
-        }
-
-        /* The big rainbow WordArt-style title */
-        .wordart {
-            font-family: "Impact", "Arial Black", sans-serif;
-            font-size: 52px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin: 10px 0;
-            color: #ff33cc;
-            text-shadow: 3px 3px 0px #000000, 0 0 12px #ff66ff;
-        }
-
-        blink, .blink {
-            animation: blinker 1s steps(2, start) infinite;
-        }
-        @keyframes blinker { to { visibility: hidden; } }
-
-        /* The classic beveled table "windows" */
-        table.retrobox {
-            width: 100%;
-            border: 4px ridge #c0c0c0;
-            background-color: #000066;
-            margin: 14px 0;
-            border-spacing: 0;
-        }
-        table.retrobox td.titlebar {
-            background-color: #000080;
-            color: #ffffff;
-            font-family: "Times New Roman", serif;
-            font-weight: bold;
-            font-size: 18px;
-            padding: 4px 8px;
-            border-bottom: 2px solid #ffffff;
-            text-align: left;
-        }
-        table.retrobox td.body {
-            padding: 12px;
-            color: #ffff99;
-            font-size: 15px;
-            text-align: left;
-            line-height: 1.5;
-        }
-
-        .section-title {
-            font-family: "Impact", "Arial Black", sans-serif;
-            font-size: 28px;
-            color: #00ff00;
-            text-shadow: 2px 2px 0 #000, 0 0 8px #00ff00;
-            margin: 20px 0 6px 0;
-        }
-
-        /* Job entries look like little inset panels */
-        .job {
-            border: 3px inset #808080;
-            background-color: #1a1a4d;
-            margin: 10px 0;
-            padding: 10px;
-            color: #ffffff;
-            text-align: left;
-        }
-        .job .jt { color: #ff9900; font-weight: bold; font-size: 17px; }
-        .job .co { color: #00ffff; font-weight: bold; }
-        .job .dur { color: #ff66ff; font-style: italic; font-size: 13px; float: right; }
-        .job ul { margin: 6px 0 0 0; padding-left: 20px; }
-        .job li { color: #ffff99; margin-bottom: 3px; list-style-type: square; }
-
-        /* Tech badges as "buttons" */
-        .badge {
-            display: inline-block;
-            background: linear-gradient(#dddddd, #999999);
-            border: 2px outset #ffffff;
-            color: #000080;
-            font-family: "MS Sans Serif", "Tahoma", sans-serif;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 3px 8px;
-            margin: 3px;
-        }
-
-        /* Cert cards as certificate-looking boxes */
-        .cert {
-            display: inline-block;
-            width: 45%;
-            min-width: 200px;
-            border: 4px double #ffcc00;
-            background-color: #330033;
-            color: #ffff00;
-            padding: 12px;
-            margin: 6px;
-            font-weight: bold;
-            box-sizing: border-box;
-            vertical-align: top;
-        }
-
-        marquee { margin: 8px 0; }
-
-        .counter {
-            display: inline-block;
-            background-color: #000;
-            border: 2px solid #00ff00;
-            color: #00ff00;
-            font-family: "Courier New", monospace;
-            font-size: 22px;
-            font-weight: bold;
-            padding: 2px 6px;
-            letter-spacing: 4px;
-        }
-
-        hr.rainbow {
-            height: 6px;
-            border: 0;
-            background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #33ff00, #00ffff, #3300ff, #cc00ff, #ff0000);
-            background-size: 200% 100%;
-            animation: slidehr 3s linear infinite;
-        }
-        @keyframes slidehr { to { background-position: 200% 0; } }
-
-        .midi-btn {
-            background: linear-gradient(#c0c0c0, #808080);
-            border: 3px outset #ffffff;
-            color: #000080;
-            font-family: "MS Sans Serif", "Tahoma", sans-serif;
-            font-weight: bold;
-            font-size: 13px;
-            padding: 5px 14px;
-            cursor: pointer;
-        }
-        .midi-btn:active { border-style: inset; }
-
-        .signature {
-            font-family: "Comic Sans MS", cursive;
-            color: #ff66ff;
-        }
-
-        .webring {
-            background-color: #333333;
-            border: 2px groove #cccccc;
-            padding: 8px;
-            font-size: 12px;
-            font-family: "MS Sans Serif", sans-serif;
-            color: #ffffff;
-            display: inline-block;
-        }
-        .webring a { color: #ffff00; text-decoration: none; font-weight: bold; }
-
-        /* fake "under construction" bar built from CSS - no external gif */
-        .construction {
-            height: 22px;
-            background: repeating-linear-gradient(45deg, #ffcc00 0 14px, #000000 14px 28px);
-            border: 2px solid #000;
-            margin: 6px auto;
-            width: 60%;
-            box-shadow: inset 0 0 0 2px #ffcc00;
-        }
-
-        .footer-txt { font-size: 12px; color: #cccccc; }
-
-        @media (max-width: 600px) {
-            .wordart { font-size: 32px; }
-            .cert { width: 90%; }
-        }
-    </style>
+    <meta property="og:title" content="Liam Kapeel | Security Engineer">
+    <meta property="og:description" content="Security engineer specializing in security operations, detection engineering, and incident response.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="liam-kapeel.jpg">
+    <meta name="theme-color" content="#0b0d12">
+    <title>Liam Kapeel | Security Engineer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b82f6'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3ELK%3C/text%3E%3C/svg%3E">
+    <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
 </head>
 <body>
-<!-- ~*~*~*~ WELCOME TO MY CORNER OF CYBERSPACE ~*~*~*~ -->
 
-<marquee behavior="alternate" scrollamount="6" style="background:#000080;color:#ffff00;font-weight:bold;padding:4px;">
-    ★彡 W3LC0M3 2 L14M K4P33L'5 0FF1C14L H0M3P4G3 !!! ★彡 H4CK TH3 PL4N3T !!! 彡★
-</marquee>
-
-<div class="wrapper">
-
-    <div class="wordart">Liam Kapeel</div>
-    <div class="blink" style="font-size:16px;color:#ff0000;font-weight:bold;">
-        ~*~ "Full-Stack" Security Engineer ~*~
+<nav class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Liam Kapeel, home">
+            <span class="brand-mark">LK</span>
+            <span>Liam Kapeel</span>
+        </a>
+        <ul class="nav-links">
+            <li class="hide-sm"><a href="#about">About</a></li>
+            <li class="hide-sm"><a href="#expertise">Expertise</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li class="hide-sm"><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </div>
+</nav>
 
-    <div class="construction"></div>
-    <div style="font-size:12px;color:#ffcc00;font-weight:bold;">
-        🚧 THIS PAGE IS UNDER CONSTRUCTION 🚧 Pardon my dust!
-    </div>
+<main id="top">
 
-    <hr class="rainbow">
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+            <span class="status"><span class="status-dot"></span>Lead Security Engineer at Squads</span>
+            <h1>Liam Kapeel</h1>
+            <p class="role">Security Operations &amp; Incident Response</p>
+            <ul class="focus-list" aria-label="Focus areas">
+                <li>detection engineering</li>
+                <li>incident response</li>
+                <li>DPRK threat activity</li>
+                <li>identity &amp; endpoint security</li>
+            </ul>
+            <p class="lede">Lead Security Engineer at Squads, responsible for internal security operations across detection, endpoint, identity, and email security. Experienced in incident response, including more than 40 engagements involving North Korean (DPRK) state-sponsored threat actors.</p>
+            <div class="cta">
+                <a class="btn btn-primary" href="mailto:liamkapeel@gmail.com">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    Contact
+                </a>
+                <a class="btn btn-ghost" href="#experience">View experience</a>
+            </div>
+            </div>
+            <div class="portrait">
+                <img src="liam-kapeel.jpg" alt="Portrait of Liam Kapeel" width="400" height="400">
+            </div>
+          </div>
+        </div>
+    </header>
 
-    <div>
-        <button class="midi-btn" id="midiBtn" onclick="toggleMidi()">♫ Play MIDI</button>
-        &nbsp;&nbsp;
-        <span style="font-size:11px;color:#aaaaaa;">(turn on ur speakers!! 🔊)</span>
-    </div>
-
-    <br>
-
-    <!-- ABOUT -->
-    <table class="retrobox">
-        <tr><td class="titlebar">&#9632; C:\ABOUT_ME.TXT</td></tr>
-        <tr><td class="body">
-            <p><b>&gt;&gt;</b> Security engineer &amp; architect specializing in <font color="#00ff00"><b>cloud-native</b></font> and <font color="#00ff00"><b>crypto</b></font> environments, with experience leading security programs across DeFi, financial services, and high-growth technology organizations.</p>
-            <p><b>&gt;&gt;</b> My background spans offensive security, detection engineering, incident response, and governance design. I've built and operated <font color="#ffcc00">full-spectrum security programs</font> &mdash; SIEM/MDR pipelines, cloud hardening frameworks, wallet &amp; multi-sig operational security, and adversarial simulation. I work across <font color="#ff0000"><b>red</b></font> and <font color="#00ffff"><b>blue</b></font> disciplines to find real-world attack paths and implement durable, measurable defenses.</p>
-            <p><b>&gt;&gt;</b> Currently <b>Head of Security at Groom Lake</b>, I design scalable security architecture for crypto-native teams and cloud-first organizations operating in high-risk environments. My work emphasizes practical risk reduction, operational resilience, and clear executive communication &mdash; not just tool deployment.</p>
-            <p><b>&gt;&gt;</b> I'm particularly interested in adversary behavior, detection strategy, and building security programs that balance speed with strong foundational controls.</p>
-            <p align="center">
-                <span class="badge">CrowdStrike</span><span class="badge">Rapid7</span><span class="badge">Carbon Black</span><span class="badge">LogRhythm</span><span class="badge">Qualys</span><span class="badge">AWS</span><span class="badge">SIEM</span><span class="badge">EDR</span>
-            </p>
-        </td></tr>
-    </table>
-
-    <hr class="rainbow">
-
-    <!-- EXPERIENCE -->
-    <div class="section-title">~ My Experience ~</div>
-    <table class="retrobox">
-        <tr><td class="titlebar">&#9632; C:\RESUME\EXPERIENCE.EXE</td></tr>
-        <tr><td class="body">
-
-            <div class="job">
-                <div class="co">Groom Lake Private Military and Intelligence Corporation</div>
-
-                <div style="border-left:3px solid #ff9900; padding-left:10px; margin-top:8px;">
-                    <span class="dur">May 2024 - Present</span>
-                    <div class="jt">Head of Security</div>
-                    <ul>
-                        <li>Lead security operations for a portfolio of businesses</li>
-                        <li>Manage internal MDR programs across the portfolio</li>
-                        <li>Advise executive leadership on security strategy</li>
-                    </ul>
-                </div>
-
-                <div style="border-left:3px solid #00ffff; padding-left:10px; margin-top:12px;">
-                    <span class="dur">Dec 2023 - May 2024</span>
-                    <div class="jt">Lead Security Engineer / Purple Teamer</div>
-                    <ul>
-                        <li>Performed security assessments against client environments</li>
-                        <li>Designed &amp; implemented governance for DeFi projects</li>
-                        <li>Assisted government entities in locating APTs</li>
-                        <li>Launched internal security programs for startups</li>
-                        <li>Provided security education to co-founders and executives</li>
-                    </ul>
+    <!-- About -->
+    <section id="about">
+        <div class="container about-grid reveal">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-num">01</span>About</p>
+                <h2>Security operations for crypto and cloud-native organizations.</h2>
+            </div>
+            <div class="about-body">
+                <p>I am a security engineer specializing in <strong>cloud-native</strong> and <strong>crypto</strong> environments, with experience leading security operations in DeFi, financial services, and high-growth technology companies.</p>
+                <p>My work centers on detection engineering, security monitoring, incident response, and hardening identity, endpoints, email, and remote access. I have built and operated SIEM and MDR programs, deployed EDR and MDM across corporate fleets, enforced SSO and MFA, and led investigations from initial alert through remediation. A background in red and purple team operations informs how I approach detection engineering and control design.</p>
+                <p>I am currently <strong>Lead Security Engineer at Squads</strong>, where I lead internal security operations. Previously, I was a member of the founding team at Groom Lake, where I built the security department from the ground up and served as Head of Security. My approach emphasizes measurable risk reduction and clear communication with leadership.</p>
+                <div class="callout">
+                    <div class="callout-value">40+</div>
+                    <div>
+                        <div class="callout-title">Incident response involving DPRK threat actors</div>
+                        <p>Investigated and contained more than 40 intrusions involving North Korean state-sponsored threat actors, covering triage, scoping, containment, remediation, and post-incident hardening.</p>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="job">
-                <span class="dur">Nov 2022 - Dec 2023</span>
-                <div class="jt">Security Engineer</div>
-                <div class="co">Addition Financial Credit Union</div>
-                <ul>
-                    <li>Managed CrowdStrike Falcon, Carbon Black, and Rapid7 InsightIDR</li>
-                    <li>Oversaw Qualys for vulnerability management and compliance</li>
-                    <li>Led incident response efforts and managed security team</li>
-                    <li>Conducted Red Team/Blue Team exercises</li>
-                    <li>Designed enterprise-wide phishing simulation campaigns</li>
-                    <li>Secured ATMs against physical and cyber threats</li>
-                </ul>
+    <!-- Expertise -->
+    <section id="expertise">
+        <div class="container">
+            <div class="reveal">
+                <p class="eyebrow"><span class="eyebrow-num">02</span>Expertise</p>
+                <h2>What I do</h2>
+                <p class="section-intro">Core areas of responsibility across security operations and infrastructure.</p>
+            </div>
+            <div class="expertise-grid reveal">
+                <div class="card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                    <h3>Detection Engineering &amp; SIEM</h3>
+                    <p>Centralized logging in Elastic and other SIEM platforms, detection rule development, alert tuning, and continuous security monitoring.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+                    <h3>Incident Response</h3>
+                    <p>More than 40 incident responses involving DPRK threat actors, spanning investigation, threat hunting, containment, remediation, and post-incident hardening.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+                    <h3>Endpoint &amp; Device Management</h3>
+                    <p>EDR deployment and tuning, device management with Jamf and Iru, endpoint hardening baselines, and vulnerability and patch management.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                    <h3>Identity &amp; Access</h3>
+                    <p>Okta SSO, MFA enforcement, authentication policy, least-privilege access control, and user lifecycle management.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                    <h3>Network &amp; Email Security</h3>
+                    <p>Enterprise VPN and secure remote access, along with Secure Email Gateway protections against phishing and malicious attachments.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h3>Cloud, Crypto &amp; Governance</h3>
+                    <p>Cloud hardening, wallet and multi-signature operational security, security policy, SOC 2 compliance, and risk reporting to leadership.</p>
+                </div>
+            </div>
+            <div class="tools reveal">
+                <p class="tools-label">Tools &amp; technologies</p>
+                <div class="tag-list">
+                    <span class="tag">Elastic</span>
+                    <span class="tag">Rapid7 InsightIDR</span>
+                    <span class="tag">LogRhythm</span>
+                    <span class="tag">CrowdStrike Falcon</span>
+                    <span class="tag">Carbon Black</span>
+                    <span class="tag">Okta</span>
+                    <span class="tag">Jamf</span>
+                    <span class="tag">Iru</span>
+                    <span class="tag">Qualys</span>
+                    <span class="tag">AWS</span>
+                    <span class="tag">Enterprise VPN</span>
+                    <span class="tag">Secure Email Gateway</span>
+                    <span class="tag">SIEM</span>
+                    <span class="tag">EDR</span>
+                    <span class="tag">MDM</span>
+                    <span class="tag">MDR</span>
+                    <span class="tag">SSO / MFA</span>
+                    <span class="tag">Threat Hunting</span>
+                    <span class="tag">Incident Response</span>
+                    <span class="tag">Vulnerability Management</span>
+                    <span class="tag">Phishing Simulation</span>
+                    <span class="tag">SOC 2</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="container">
+            <div class="reveal">
+                <p class="eyebrow"><span class="eyebrow-num">03</span>Experience</p>
+                <h2>Professional experience</h2>
+                <p class="section-intro">Security leadership and hands-on engineering across crypto, financial services, and technology.</p>
             </div>
 
-            <div class="job">
-                <span class="dur">May 2022 - Dec 2022</span>
-                <div class="jt">Security Engineer / Red Teamer</div>
-                <div class="co">Composable Finance</div>
-                <ul>
-                    <li>Performed cloud environment migration</li>
-                    <li>Conducted and managed red team operations</li>
-                    <li>Engineered SIEM environment</li>
-                    <li>Performed vulnerability assessments for Linux servers</li>
-                </ul>
+            <div class="timeline">
+
+                <article class="company reveal">
+                    <div class="logo squads" aria-hidden="true">S</div>
+                    <div>
+                        <h3 class="company-name">Squads</h3>
+                        <p class="company-meta">Full-time &middot; Remote</p>
+                        <div class="company-tags"><span class="tag">EDR</span><span class="tag">IAM</span><span class="tag">SIEM</span><span class="tag">Email Security</span><span class="tag">Incident Response</span><span class="tag">Vulnerability Management</span></div>
+                        <div class="position current">
+                            <div class="position-head">
+                                <h4 class="position-title">Lead Security Engineer <span class="badge-current">Current</span></h4>
+                                <span class="position-date">Oct 2026 - Present</span>
+                            </div>
+                            <ul>
+                                <li>Lead internal security operations, including security infrastructure, tooling, and the organization's overall security posture.</li>
+                                <li>Manage Endpoint Detection and Response (EDR) for endpoint protection, threat detection, and response.</li>
+                                <li>Oversee Identity and Access Management (IAM), including authentication policy, MFA enforcement, access controls, and user provisioning.</li>
+                                <li>Manage the Security Information and Event Management (SIEM) platform, covering centralized logging, security monitoring, alerting, and threat investigations.</li>
+                                <li>Manage the Secure Email Gateway (SEG) to protect against phishing, malicious attachments, and other email-borne threats.</li>
+                                <li>Own vulnerability and patch management across corporate endpoints, from identification and prioritization through remediation.</li>
+                                <li>Lead incident response, including investigation of suspicious activity, threat containment, and remediation.</li>
+                                <li>Expand internal security capabilities through new tooling, integrations, detection improvements, and automation.</li>
+                                <li>Develop and maintain security policies, endpoint hardening standards, and access management procedures.</li>
+                                <li>Partner with engineering and leadership to identify security gaps, implement improvements, and reduce organizational risk.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="company reveal">
+                    <div class="logo" aria-hidden="true">GL</div>
+                    <div>
+                        <h3 class="company-name">Groom Lake</h3>
+                        <p class="company-meta">Private Military and Intelligence Corporation &middot; Founding team</p>
+                        <div class="company-tags"><span class="tag">Security Program Build</span><span class="tag">MDR</span><span class="tag">Purple Team</span><span class="tag">APT Hunting</span><span class="tag">DeFi Governance</span><span class="tag">Security Leadership</span></div>
+                        <div class="position">
+                            <div class="position-head">
+                                <h4 class="position-title">Head of Security</h4>
+                                <span class="position-date">May 2024 - Oct 2026</span>
+                            </div>
+                            <ul>
+                                <li>Founding team member who built the security department from the ground up.</li>
+                                <li>Scaled the security function to protect more than $20 billion in assets and generate over $2 million in annual revenue.</li>
+                                <li>Led security operations across a portfolio of businesses.</li>
+                                <li>Managed internal MDR programs across the portfolio.</li>
+                                <li>Advised executive leadership on security strategy and risk.</li>
+                            </ul>
+                        </div>
+                        <div class="position">
+                            <div class="position-head">
+                                <h4 class="position-title">Lead Security Engineer / Purple Teamer</h4>
+                                <span class="position-date">Dec 2023 - May 2024</span>
+                            </div>
+                            <ul>
+                                <li>Performed security assessments of client environments.</li>
+                                <li>Designed and implemented security governance for DeFi projects.</li>
+                                <li>Supported government entities in identifying advanced persistent threat (APT) activity.</li>
+                                <li>Established internal security programs for early-stage companies.</li>
+                                <li>Delivered security training to founders and executives.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="company reveal">
+                    <div class="logo" aria-hidden="true">AF</div>
+                    <div>
+                        <h3 class="company-name">Addition Financial Credit Union</h3>
+                        <p class="company-meta">Financial services</p>
+                        <div class="company-tags"><span class="tag">CrowdStrike</span><span class="tag">Carbon Black</span><span class="tag">Rapid7</span><span class="tag">Qualys</span><span class="tag">Incident Response</span></div>
+                        <div class="position">
+                            <div class="position-head">
+                                <h4 class="position-title">Security Engineer</h4>
+                                <span class="position-date">Nov 2022 - Dec 2023</span>
+                            </div>
+                            <ul>
+                                <li>Administered CrowdStrike Falcon, Carbon Black, and Rapid7 InsightIDR.</li>
+                                <li>Ran vulnerability management and compliance scanning in Qualys.</li>
+                                <li>Led incident response and managed the security team.</li>
+                                <li>Conducted red team and blue team exercises.</li>
+                                <li>Designed and ran enterprise-wide phishing simulation campaigns.</li>
+                                <li>Secured ATM infrastructure against physical and cyber threats.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="company reveal">
+                    <div class="logo" aria-hidden="true">CF</div>
+                    <div>
+                        <h3 class="company-name">Composable Finance</h3>
+                        <p class="company-meta">DeFi infrastructure</p>
+                        <div class="company-tags"><span class="tag">SIEM</span><span class="tag">Cloud Migration</span><span class="tag">Red Team</span><span class="tag">Linux</span></div>
+                        <div class="position">
+                            <div class="position-head">
+                                <h4 class="position-title">Security Engineer / Red Teamer</h4>
+                                <span class="position-date">May 2022 - Dec 2022</span>
+                            </div>
+                            <ul>
+                                <li>Executed the company's cloud environment migration.</li>
+                                <li>Planned and led red team operations.</li>
+                                <li>Designed and built the SIEM environment.</li>
+                                <li>Performed vulnerability assessments of Linux server infrastructure.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="company reveal">
+                    <div class="logo" aria-hidden="true">FP</div>
+                    <div>
+                        <h3 class="company-name">Forest Park</h3>
+                        <p class="company-meta">Technology</p>
+                        <div class="company-tags"><span class="tag">SOC 2</span><span class="tag">OWASP</span><span class="tag">Group Policy</span><span class="tag">Endpoint Security</span></div>
+                        <div class="position">
+                            <div class="position-head">
+                                <h4 class="position-title">Jr. Security Engineer</h4>
+                                <span class="position-date">Jul 2021 - May 2022</span>
+                            </div>
+                            <ul>
+                                <li>Supported the organization's SOC 2 compliance effort.</li>
+                                <li>Conducted penetration testing using OWASP methodologies.</li>
+                                <li>Performed vulnerability assessments and drove remediation.</li>
+                                <li>Supported incident response and application security initiatives.</li>
+                                <li>Created and managed Group Policy across the environment.</li>
+                            </ul>
+                        </div>
+                        <div class="position">
+                            <div class="position-head">
+                                <h4 class="position-title">Information Security Analyst</h4>
+                                <span class="position-date">Jan 2021 - Jul 2021</span>
+                            </div>
+                            <ul>
+                                <li>Hardened and maintained client endpoints.</li>
+                                <li>Supported SOC compliance efforts.</li>
+                                <li>Assisted with incident response and vulnerability assessments.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
             </div>
+        </div>
+    </section>
 
-            <div class="job">
-                <span class="dur">Jul 2021 - May 2022</span>
-                <div class="jt">Jr Security Engineer</div>
-                <div class="co">Forest Park</div>
-                <ul>
-                    <li>Assisted in SOC 2 compliance (at 16 years old)</li>
-                    <li>OWASP/Penetration testing methodologies</li>
-                    <li>Vulnerability assessment and remediation</li>
-                    <li>Incident response and app security</li>
-                    <li>Managed &amp; created group policies</li>
-                </ul>
+    <!-- Certifications -->
+    <section id="certifications">
+        <div class="container">
+            <div class="reveal">
+                <p class="eyebrow"><span class="eyebrow-num">04</span>Certifications</p>
+                <h2>Credentials</h2>
+                <p class="section-intro">All credentials link to their official verification pages.</p>
             </div>
-
-            <div class="job">
-                <span class="dur">Jan 2021 - Jul 2021</span>
-                <div class="jt">Information Security Analyst</div>
-                <div class="co">Forest Park</div>
-                <ul>
-                    <li>Secured endpoint clients</li>
-                    <li>Assisted in SOC compliance</li>
-                    <li>Incident response and vulnerability assessment</li>
-                </ul>
+            <div class="cert-grid reveal">
+                <div class="card cert">
+                    <div class="cert-head"><span class="cert-issuer">CompTIA</span><span class="cert-verified" title="Verifiable credential" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+                    <span class="cert-name">SecAI+</span>
+                    <a class="cert-link" href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/acbeee0cd1e44c47b55de7206af43612" target="_blank" rel="noopener noreferrer">Verify credential <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                </div>
+                <div class="card cert">
+                    <div class="cert-head"><span class="cert-issuer">CompTIA</span><span class="cert-verified" title="Verifiable credential" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+                    <span class="cert-name">Security+</span>
+                    <a class="cert-link" href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/CKRTY2C7L850V8C5" target="_blank" rel="noopener noreferrer">Verify credential <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                </div>
+                <div class="card cert">
+                    <div class="cert-head"><span class="cert-issuer">CompTIA</span><span class="cert-verified" title="Verifiable credential" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+                    <span class="cert-name">Network+</span>
+                    <a class="cert-link" href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/6GYXFYG7RZ06V5CL" target="_blank" rel="noopener noreferrer">Verify credential <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                </div>
+                <div class="card cert">
+                    <div class="cert-head"><span class="cert-issuer">Amazon Web Services</span><span class="cert-verified" title="Verifiable credential" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+                    <span class="cert-name">AWS Certified Cloud Practitioner</span>
+                    <a class="cert-link" href="https://www.credly.com/badges/6f336302-b1ec-4f90-a8e1-42edf6024b6c/linked_in_profile" target="_blank" rel="noopener noreferrer">Verify credential <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                </div>
+                <div class="card cert">
+                    <div class="cert-head"><span class="cert-issuer">UCF Cybersecurity Training</span><span class="cert-verified" title="Verifiable credential" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+                    <span class="cert-name">Cyber Security Professional</span>
+                    <a class="cert-link" href="https://badgr.com/public/assertions/OhpC5AanRXKeYA9xLCoPqQ?identity__email=liamkapeel%40gmail.com" target="_blank" rel="noopener noreferrer">Verify credential <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                </div>
             </div>
+        </div>
+    </section>
 
-        </td></tr>
-    </table>
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container reveal">
+            <div class="contact-card">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-num">05</span>Contact</p>
+                    <h2>Get in touch</h2>
+                    <p>For professional inquiries, please reach out by email.</p>
+                </div>
+                <a class="btn btn-primary" href="mailto:liamkapeel@gmail.com">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    liamkapeel@gmail.com
+                </a>
+            </div>
+        </div>
+    </section>
 
-    <hr class="rainbow">
+</main>
 
-    <!-- CERTS -->
-    <div class="section-title">~ My Kool Certificationz ~</div>
-    <div>
-        <div class="cert">🏆 CompTIA SecAI+<br><span style="font-size:11px;color:#00ffff;"><a href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/acbeee0cd1e44c47b55de7206af43612" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
-        <div class="cert">🏆 CompTIA Security+<br><span style="font-size:11px;color:#00ffff;"><a href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/CKRTY2C7L850V8C5" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
-        <div class="cert">🏆 CompTIA Network+<br><span style="font-size:11px;color:#00ffff;"><a href="https://cp.certmetrics.com/CompTIA/en/public/verify/credential/6GYXFYG7RZ06V5CL" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
-        <div class="cert">🏆 AWS Cloud Practitioner<br><span style="font-size:11px;color:#00ffff;"><a href="https://www.credly.com/badges/6f336302-b1ec-4f90-a8e1-42edf6024b6c/linked_in_profile" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
-        <div class="cert">🏆 Cyber Security Professional<br><span style="font-size:12px;color:#00ffff;">UCF Cybersecurity Training</span><br><span style="font-size:11px;color:#00ffff;"><a href="https://badgr.com/public/assertions/OhpC5AanRXKeYA9xLCoPqQ?identity__email=liamkapeel%40gmail.com" target="_blank" rel="noopener">Verify credential &raquo;</a></span></div>
+<footer>
+    <div class="container footer-inner">
+        <span>&copy; <span id="year">2026</span> Liam Kapeel</span>
+        <span class="footer-note">No trackers &middot; No third-party requests &middot; CSP enforced &middot; <a href=".well-known/security.txt">security.txt</a></span>
     </div>
+</footer>
 
-    <hr class="rainbow">
-
-    <!-- GUESTBOOK / CONTACT -->
-    <table class="retrobox">
-        <tr><td class="titlebar">&#9632; SIGN MY GUESTBOOK !!!</td></tr>
-        <tr><td class="body" style="text-align:center;">
-            <a href="mailto:liamkapeel@gmail.com"><b>[ 📧 E-Mail Me ]</b></a> &nbsp;
-            <a href="#" onclick="alert('Thanx 4 signing my guestbook!! :o)'); return false;"><b>[ 📖 Sign Guestbook ]</b></a> &nbsp;
-            <a href="#" onclick="alert('U R visitor #000042 !!! Congratz!!'); return false;"><b>[ ⭐ Add 2 Favorites ]</b></a>
-        </td></tr>
-    </table>
-
-    <br><br>
-
-    <!-- VISITOR COUNTER -->
-    <div>
-        <span style="font-size:13px;color:#ffffff;">You are visitor number:</span><br>
-        <span class="counter" id="visitorCounter">00000042</span>
-    </div>
-
-    <br>
-
-    <!-- BADGES -->
-    <div>
-        <span class="badge" style="background:linear-gradient(#3333cc,#000066);color:#fff;border-color:#6666ff;">Best viewed in Netscape 4.0</span>
-        <span class="badge" style="background:linear-gradient(#cc0000,#660000);color:#fff;border-color:#ff6666;">800x600</span>
-        <span class="badge" style="background:linear-gradient(#009900,#003300);color:#fff;border-color:#66ff66;">HTML 4.0 Valid</span>
-        <span class="badge" style="background:linear-gradient(#996600,#332200);color:#fff;border-color:#ffcc66;">Made with Notepad</span>
-    </div>
-
-    <hr class="rainbow">
-
-    <blink style="color:#ff0000;font-weight:bold;">&#9829; H4CK TH3 PL4N3T &#9829;</blink>
-
-    <p class="footer-txt">
-        &copy; 2025 Liam Kapeel &nbsp;-&nbsp; Built for breaking things and fixing them.<br>
-        <span class="signature">~ Last updated: 07/02/2025 ~</span><br>
-        This page has been graciously hosted on the World Wide Web.
-    </p>
-
-    <br>
-</div>
-
-<script>
-    /* ================= FAKE VISITOR COUNTER ================= */
-    (function () {
-        var n = parseInt(localStorage.getItem('geoVisits') || '41', 10) + 1;
-        localStorage.setItem('geoVisits', n);
-        var s = ('00000000' + n).slice(-8);
-        var el = document.getElementById('visitorCounter');
-        if (el) el.textContent = s;
-    })();
-
-    /* ================= MIDI-STYLE SYNTH ================= */
-    /* A cheerful looping 8-bit tune via Web Audio - mimics an old .mid */
-    var audioCtx = null, midiPlaying = false, midiTimer = null, noteIdx = 0;
-    // Simple happy melody (freqs in Hz), 0 = rest
-    var melody = [523.25, 587.33, 659.25, 523.25, 659.25, 783.99, 659.25, 587.33,
-                  523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25];
-
-    function toggleMidi() {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        var btn = document.getElementById('midiBtn');
-        if (!midiPlaying) {
-            midiPlaying = true;
-            btn.textContent = '♫ Stop MIDI';
-            playNextNote();
-            midiTimer = setInterval(playNextNote, 240);
-        } else {
-            midiPlaying = false;
-            btn.textContent = '♫ Play MIDI';
-            clearInterval(midiTimer);
-        }
-    }
-
-    function playNextNote() {
-        if (!midiPlaying) return;
-        var freq = melody[noteIdx % melody.length];
-        noteIdx++;
-        if (!freq) return;
-        var osc = audioCtx.createOscillator();
-        var g = audioCtx.createGain();
-        osc.type = 'square';               // classic chiptune sound
-        osc.frequency.value = freq;
-        g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.22);
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.24);
-    }
-
-    /* ================= CONSOLE EASTER EGG ================= */
-    console.log('%c★彡 W3LC0M3 2 TH3 W3B 彡★', 'color:#ff00ff;font-size:18px;font-weight:bold;');
-    console.log('%c>> Best viewed in Netscape Navigator 4.0', 'color:#00ffff;');
-</script>
 </body>
 </html>
